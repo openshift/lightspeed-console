@@ -17,6 +17,10 @@ plugins:
   - i18next
   - react
   - '@typescript-eslint'
+overrides:
+  # The tests use the automatic JSX runtime (see unit-tests/tsconfig.json)
+  - extends: ['plugin:react/jsx-runtime']
+    files: ['unit-tests/**']
 root: true
 rules:
   array-callback-return: ['error', { checkForEach: true }]

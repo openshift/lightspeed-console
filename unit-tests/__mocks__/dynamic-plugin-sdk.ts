@@ -7,6 +7,8 @@ export const consoleFetchJSON = Object.assign(vi.fn(), { post: vi.fn() });
 
 export const useK8sModels = vi.fn().mockReturnValue([{}, false]);
 
+export const useActiveNamespace = vi.fn().mockReturnValue(['default', vi.fn()]);
+
 export const useModal = vi.fn().mockReturnValue(vi.fn());
 
 export const useResolvedExtensions = vi.fn().mockReturnValue([[], true]);
@@ -16,3 +18,6 @@ export const useUserSettings = vi.fn().mockReturnValue([undefined, vi.fn(), true
 
 export const ResourceIcon = ({ kind }: { kind: string }): React.ReactElement =>
   React.createElement('span', { 'data-test': 'resource-icon' }, kind);
+
+export const YellowExclamationTriangleIcon = (): React.ReactElement =>
+  React.createElement('span', { 'data-test': 'yellow-exclamation-triangle-icon' });
