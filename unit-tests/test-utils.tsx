@@ -5,6 +5,20 @@ import { render, RenderOptions } from '@testing-library/react';
 import { OLSAction } from '../src/redux-actions';
 import reducer, { OLSState, State } from '../src/redux-reducers';
 
+// Like Testing Library's renderHook, which it only includes from v13, which requires React 18
+export const renderHook = <Result,>(
+  hook: () => Result,
+  { wrapper }: { wrapper?: React.ComponentType<{ children: React.ReactNode }> } = {},
+) => {
+  const result = { current: undefined as Result };
+  const TestComponent: React.FC = () => {
+    result.current = hook();
+    return null;
+  };
+  const { rerender, unmount } = render(<TestComponent />, { wrapper });
+  return { rerender: () => rerender(<TestComponent />), result, unmount };
+};
+
 // Minimal Redux store that uses the real OLS reducer, so components see the same state shape the
 // console provides
 const createStore = (actions: OLSAction[]) => {
@@ -37,26 +51,27 @@ type RenderWithStoreOptions = Omit<RenderOptions, 'wrapper'> & {
   actions?: OLSAction[];
 };
 
+const storeWrapper = (store: ReturnType<typeof createStore>) => {
+  // React-redux 7 types require a full Redux store, but the components only use these methods
+  const providerStore = store as unknown as React.ComponentProps<typeof Provider>['store'];
+  const StoreWrapper = ({ children }: { children: React.ReactNode }) => (
+    <Provider store={providerStore}>{children}</Provider>
+  );
+  return StoreWrapper;
+};
+
 export const renderWithStore = (
   ui: React.ReactElement,
   { actions = [], ...options }: RenderWithStoreOptions = {},
 ) => {
   const store = createStore(actions);
-  // React-redux 7 types require a full Redux store, but the components only use these methods
-  const providerStore = store as unknown as React.ComponentProps<typeof Provider>['store'];
-  const wrapper = ({ children }: { children: React.ReactNode }) => (
-    <Provider store={providerStore}>{children}</Provider>
-  );
-  return { ...render(ui, { ...options, wrapper }), store };
+  return { ...render(ui, { ...options, wrapper: storeWrapper(store) }), store };
 };
 
-// @testing-library/react only includes renderHook from v13, which requires React 18
-export const renderHook = <Result,>(hook: () => Result) => {
-  const result = { current: undefined as Result };
-  const TestComponent: React.FC = () => {
-    result.current = hook();
-    return null;
-  };
-  const { rerender, unmount } = render(<TestComponent />);
-  return { rerender: () => rerender(<TestComponent />), result, unmount };
+export const renderHookWithStore = <Result,>(
+  hook: () => Result,
+  { actions = [] }: { actions?: OLSAction[] } = {},
+) => {
+  const store = createStore(actions);
+  return { ...renderHook(hook, { wrapper: storeWrapper(store) }), store };
 };
