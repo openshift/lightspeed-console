@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { K8sModel, useK8sModels } from '@openshift-console/dynamic-plugin-sdk';
-import { renderHook } from '@testing-library/react';
 import { useLocation } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useLocationContext } from '../src/hooks/useLocationContext';
+import { renderHook } from './test-utils';
 
 vi.mock('react-router', () => ({ useLocation: vi.fn() }));
 
