@@ -7,6 +7,8 @@ export const consoleFetchJSON = Object.assign(vi.fn(), { post: vi.fn() });
 
 export const useK8sModels = vi.fn().mockReturnValue([{}, false]);
 
+export const useActiveNamespace = vi.fn().mockReturnValue(['default', vi.fn()]);
+
 export const useModal = vi.fn().mockReturnValue(vi.fn());
 
 export const useResolvedExtensions = vi.fn().mockReturnValue([[], true]);
