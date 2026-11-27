@@ -19,6 +19,10 @@ plugins:
   - react
   - '@typescript-eslint'
 overrides:
+  # Test stand-ins for UI components aren't user-facing, so they don't need translating
+  - files: ['unit-tests/**']
+    rules:
+      i18next/no-literal-string: 'off'
   # The tests use the automatic JSX runtime (see unit-tests/tsconfig.json)
   - extends: ['plugin:react/jsx-runtime']
     files: ['unit-tests/**']
