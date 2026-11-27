@@ -5,9 +5,14 @@ import { vi } from 'vitest';
 // the return value of any vi.fn() here with vi.mocked(...).
 export const consoleFetchJSON = Object.assign(vi.fn(), { post: vi.fn() });
 
+export const consoleFetchText = vi.fn();
+
 export const useK8sModels = vi.fn().mockReturnValue([{}, false]);
 
 export const useActiveNamespace = vi.fn().mockReturnValue(['default', vi.fn()]);
+
+// Returns [data, loaded, error]
+export const useK8sWatchResource = vi.fn().mockReturnValue([undefined, false, undefined]);
 
 export const useModal = vi.fn().mockReturnValue(vi.fn());
 
@@ -18,6 +23,9 @@ export const useUserSettings = vi.fn().mockReturnValue([undefined, vi.fn(), true
 
 export const ResourceIcon = ({ kind }: { kind: string }): React.ReactElement =>
   React.createElement('span', { 'data-test': 'resource-icon' }, kind);
+
+export const BlueInfoCircleIcon = (): React.ReactElement =>
+  React.createElement('span', { 'data-test': 'blue-info-circle-icon' });
 
 export const YellowExclamationTriangleIcon = (): React.ReactElement =>
   React.createElement('span', { 'data-test': 'yellow-exclamation-triangle-icon' });
