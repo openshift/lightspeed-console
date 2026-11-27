@@ -19,6 +19,11 @@ plugins:
   - prettier
   - react
   - '@typescript-eslint'
+overrides:
+  # Test stand-ins for UI components aren't user-facing, so they don't need translating
+  - files: ['unit-tests/**']
+    rules:
+      i18next/no-literal-string: 'off'
 root: true
 rules:
   array-callback-return: ['error', { checkForEach: true }]
