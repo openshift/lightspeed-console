@@ -1,5 +1,9 @@
 // @vitest-environment jsdom
-import { consoleFetch } from '@openshift-console/dynamic-plugin-sdk';
+import {
+  consoleFetch,
+  consoleFetchJSON,
+  useK8sWatchResource,
+} from '@openshift-console/dynamic-plugin-sdk';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { useLocation } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -7,7 +11,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AttachmentTypes } from '../src/attachments';
 import Prompt from '../src/components/Prompt';
 import { useLocationContext } from '../src/hooks/useLocationContext';
+import { alertingRuleID } from '../src/validation';
 import {
+  addContextEvent,
   attachmentSet,
   OLSAction,
   setAutoSubmit,
@@ -20,6 +26,16 @@ import { click, renderWithStore } from './test-utils';
 
 vi.mock('react-router', () => ({ useLocation: vi.fn() }));
 vi.mock('../src/hooks/useLocationContext', () => ({ useLocationContext: vi.fn() }));
+
+vi.mock('../src/components/AttachEventsModal', () => ({
+  default: ({ isOpen, uid }: { isOpen: boolean; uid: string }) =>
+    isOpen ? <div data-test="events-modal">{uid}</div> : null,
+}));
+
+vi.mock('../src/components/AttachLogModal', () => ({
+  default: ({ isOpen, resource }: { isOpen: boolean; resource: { kind: string } }) =>
+    isOpen ? <div data-test="log-modal">{resource.kind}</div> : null,
+}));
 
 const QUERY_ENDPOINT = '/api/proxy/plugin/lightspeed-console-plugin/ols/v1/streaming_query';
 
@@ -425,6 +441,385 @@ describe('Prompt', () => {
       expect(lastEntry()).toMatchObject({ isCancelled: true, isStreaming: false });
       expect((mockFetch.mock.calls[0][1].signal as AbortSignal).aborted).toBe(true);
       expect(screen.queryByRole('button', { name: 'Stop' })).not.toBeInTheDocument();
+    });
+  });
+  describe('attach menu', () => {
+    const mockFetchJSON = vi.mocked(consoleFetchJSON);
+
+    const pod = {
+      kind: 'Pod',
+      metadata: { managedFields: [{}], name: 'my-pod', namespace: 'my-ns', uid: 'pod-uid' },
+      spec: { containers: [{ name: 'main' }] },
+      status: { phase: 'Running' },
+    };
+
+    // Renders the prompt on the page for the given resource, which the console has loaded
+    const renderOnPage = (
+      [kind, name, namespace]: [string, string?, string?],
+      { actions = [], resource = undefined as unknown, search = '' } = {},
+    ) => {
+      vi.mocked(useLocationContext).mockReturnValue([kind, name, namespace]);
+      vi.mocked(useLocation).mockReturnValue({ pathname: '/', search } as ReturnType<
+        typeof useLocation
+      >);
+      // The result must keep the same identity across renders, as it would with the real hook
+      const watchResult: ReturnType<typeof useK8sWatchResource> = [resource, true, undefined];
+      vi.mocked(useK8sWatchResource).mockImplementation((watched) =>
+        watched ? watchResult : [undefined, false, undefined],
+      );
+      return renderPrompt(actions);
+    };
+
+    const openMenu = () => click(screen.getByRole('button', { name: 'Message actions' }));
+
+    const menuItems = () => screen.getAllByRole('menuitem').map((item) => item.textContent.trim());
+
+    const selectMenuItem = async (name: string | RegExp) => {
+      await openMenu();
+      await click(screen.getByRole('menuitem', { name }));
+    };
+
+    const attachments = (getState: ReturnType<typeof renderPrompt>['getState']) =>
+      getState().get('attachments').valueSeq().toJS();
+
+    afterEach(() => {
+      mockFetchJSON.mockReset();
+      vi.mocked(useK8sWatchResource).mockReset();
+    });
+
+    it('only offers to upload a file when not viewing a resource', async () => {
+      renderOnPage([undefined]);
+      await openMenu();
+      expect(menuItems()).toEqual(['Upload from computer']);
+      expect(screen.queryByText('Currently viewing')).not.toBeInTheDocument();
+    });
+
+    it('offers the YAML, events and logs of a workload being viewed', async () => {
+      renderOnPage(['Pod', 'my-pod', 'my-ns'], { resource: pod });
+      await openMenu();
+      // The menu is still fading in, so check that its contents are present rather than visible
+      expect(screen.getByText('Currently viewing')).toBeInTheDocument();
+      expect(screen.getByTitle('Pod my-pod in namespace my-ns')).toBeInTheDocument();
+      expect(menuItems()).toEqual([
+        'Full YAML file',
+        'Filtered YAML',
+        'Events',
+        'Logs',
+        'Upload from computer',
+      ]);
+    });
+
+    it('does not offer events or logs for resources that are not workloads', async () => {
+      renderOnPage(['ConfigMap', 'my-config', 'my-ns'], {
+        resource: { kind: 'ConfigMap', metadata: { name: 'my-config' } },
+      });
+      await openMenu();
+      expect(menuItems()).toEqual(['Full YAML file', 'Filtered YAML', 'Upload from computer']);
+    });
+
+    it('attaches the full YAML without managedFields', async () => {
+      const { getState } = renderOnPage(['Pod', 'my-pod', 'my-ns'], { resource: pod });
+      await selectMenuItem(/Full YAML file/);
+      expect(attachments(getState)).toEqual([
+        {
+          attachmentType: AttachmentTypes.YAML,
+          id: undefined,
+          kind: 'Pod',
+          name: 'my-pod',
+          namespace: 'my-ns',
+          originalValue: undefined,
+          ownerName: undefined,
+          value:
+            'kind: Pod\nmetadata:\n  name: my-pod\n  namespace: my-ns\n  uid: pod-uid\nspec:\n  containers:\n    - name: main\nstatus:\n  phase: Running',
+        },
+      ]);
+    });
+
+    it('attaches the filtered YAML with only the kind, metadata and status', async () => {
+      const { getState } = renderOnPage(['Pod', 'my-pod', 'my-ns'], { resource: pod });
+      await selectMenuItem(/Filtered YAML/);
+      expect(attachments(getState)).toEqual([
+        expect.objectContaining({
+          attachmentType: AttachmentTypes.YAMLFiltered,
+          value:
+            'kind: Pod\nmetadata:\n  name: my-pod\n  namespace: my-ns\n  uid: pod-uid\nstatus:\n  phase: Running',
+        }),
+      ]);
+    });
+
+    it('disables attaching events when there are none', async () => {
+      renderOnPage(['Pod', 'my-pod', 'my-ns'], { resource: pod });
+      await openMenu();
+      expect(screen.getByRole('menuitem', { name: 'Events' })).toBeDisabled();
+    });
+
+    it('opens the events modal', async () => {
+      renderOnPage(['Pod', 'my-pod', 'my-ns'], {
+        actions: [addContextEvent({ message: 'Started' })],
+        resource: pod,
+      });
+      await selectMenuItem('Events');
+      expect(screen.getByTestId('events-modal')).toHaveTextContent('pod-uid');
+    });
+
+    it('opens the logs modal', async () => {
+      renderOnPage(['Pod', 'my-pod', 'my-ns'], { resource: pod });
+      await selectMenuItem('Logs');
+      expect(screen.getByTestId('log-modal')).toHaveTextContent('Pod');
+    });
+
+    describe('for an alert', () => {
+      const alert = {
+        annotations: { summary: 'Pod is crash looping' },
+        // Not in alphabetical order, to check that the attachment ID sorts them
+        labels: { pod: 'my-pod', alertname: 'KubePodCrashLooping', namespace: 'my-ns' },
+        state: 'firing',
+      };
+      const otherAlert = { labels: { alertname: 'KubePodCrashLooping', pod: 'other-pod' } };
+      const rules = {
+        data: { groups: [{ rules: [{ alerts: [otherAlert] }, { alerts: [alert] }] }] },
+      };
+      const search = '?alertname=KubePodCrashLooping&namespace=my-ns&pod=my-pod';
+
+      it('attaches the alert matching the labels in the URL', async () => {
+        mockFetchJSON.mockResolvedValue(rules);
+        const { getState } = renderOnPage(['Alert', 'KubePodCrashLooping', 'my-ns'], { search });
+        await selectMenuItem(/Alert/);
+
+        await waitFor(() => expect(attachments(getState)).toHaveLength(1));
+        expect(mockFetchJSON).toHaveBeenCalledWith(
+          '/api/prometheus/api/v1/rules?type=alert',
+          'get',
+          expect.any(Object),
+        );
+        expect(attachments(getState)[0]).toMatchObject({
+          id: `${AttachmentTypes.YAML}_Alert_alertname=KubePodCrashLooping,namespace=my-ns,pod=my-pod`,
+          kind: 'Alert',
+          name: 'KubePodCrashLooping',
+          value: expect.stringContaining('summary: Pod is crash looping'),
+        });
+      });
+
+      it('fetches the alerts from Thanos for an alert on a managed cluster', async () => {
+        mockFetchJSON.mockResolvedValue({ data: { groups: [] } });
+        renderOnPage(['Alert', 'KubePodCrashLooping'], { search: `${search}&cluster=cluster-1` });
+        await selectMenuItem(/Alert/);
+        await waitFor(() =>
+          expect(mockFetchJSON).toHaveBeenCalledWith(
+            '/api/proxy/plugin/monitoring-console-plugin/thanos-proxy/api/v1/rules?type=alert',
+            'get',
+            expect.any(Object),
+          ),
+        );
+      });
+
+      it('shows an error when the alert is not found', async () => {
+        mockFetchJSON.mockResolvedValue({
+          data: { groups: [{ rules: [{ alerts: [otherAlert] }] }] },
+        });
+        renderOnPage(['Alert', 'KubePodCrashLooping', 'my-ns'], { search });
+        await selectMenuItem(/Alert/);
+        expect(await screen.findByText('Failed to find definition YAML for alert')).toBeVisible();
+        expect(screen.getByText('Failed to attach')).toBeVisible();
+      });
+
+      it('shows an error when the alerts cannot be fetched', async () => {
+        mockFetchJSON.mockRejectedValue('Forbidden');
+        renderOnPage(['Alert', 'KubePodCrashLooping', 'my-ns'], { search });
+        await selectMenuItem(/Alert/);
+        expect(await screen.findByText('Error fetching alerting rules: Forbidden')).toBeVisible();
+      });
+    });
+
+    describe('for a silence', () => {
+      const silenceID = '0f3c1a2b-4d5e-6f70-8192-a3b4c5d6e7f8';
+
+      it('attaches the silence, named after its matchers', async () => {
+        mockFetchJSON.mockResolvedValue({
+          id: silenceID,
+          matchers: [
+            { isEqual: true, isRegex: false, name: 'alertname', value: 'Watchdog' },
+            { isEqual: false, isRegex: false, name: 'severity', value: 'info' },
+            { isEqual: true, isRegex: true, name: 'namespace', value: 'openshift-.*' },
+            { isEqual: false, isRegex: true, name: 'pod', value: 'test-.*' },
+          ],
+        });
+        const { getState } = renderOnPage(['Silence', silenceID]);
+        await selectMenuItem(/Silence/);
+
+        await waitFor(() => expect(attachments(getState)).toHaveLength(1));
+        expect(mockFetchJSON).toHaveBeenCalledWith(
+          `/api/alertmanager/api/v2/silence/${silenceID}`,
+          'get',
+          expect.any(Object),
+        );
+        expect(attachments(getState)[0]).toMatchObject({
+          kind: 'Silence',
+          name: 'alertname=Watchdog, severity!=info, namespace=~openshift-.*, pod!~test-.*',
+          value: expect.stringContaining(`id: ${silenceID}`),
+        });
+      });
+
+      it('names a silence without matchers after its ID', async () => {
+        mockFetchJSON.mockResolvedValue({ id: silenceID });
+        const { getState } = renderOnPage(['Silence', silenceID]);
+        await selectMenuItem(/Silence/);
+        await waitFor(() => expect(attachments(getState)).toHaveLength(1));
+        expect(attachments(getState)[0].name).toBe(silenceID);
+      });
+
+      it('shows an error when the silence cannot be fetched', async () => {
+        mockFetchJSON.mockRejectedValue('Not found');
+        renderOnPage(['Silence', silenceID]);
+        await selectMenuItem(/Silence/);
+        expect(await screen.findByText('Error fetching silence: Not found')).toBeVisible();
+      });
+    });
+
+    describe('for an alerting rule', () => {
+      const group = { file: 'rules.yaml', name: 'pods' };
+      const rule = {
+        duration: 600,
+        name: 'KubePodCrashLooping',
+        query: 'up == 0',
+        type: 'alerting',
+      };
+      const otherRule = { ...rule, name: 'Other', type: 'alerting' };
+      // Has the same ID as the alerting rule
+      const recordingRule = { ...rule, type: 'recording' };
+      const ruleID = alertingRuleID(group, rule);
+
+      it('attaches the rule matching the ID in the URL', async () => {
+        mockFetchJSON.mockResolvedValue({
+          data: { groups: [{ ...group, rules: [recordingRule, otherRule, rule] }] },
+        });
+        const { getState } = renderOnPage(['AlertingRule', ruleID]);
+        await selectMenuItem(/Alerting rule/);
+
+        await waitFor(() => expect(attachments(getState)).toHaveLength(1));
+        expect(attachments(getState)[0]).toMatchObject({
+          kind: 'AlertingRule',
+          name: 'KubePodCrashLooping',
+          value: expect.stringContaining('type: alerting'),
+        });
+      });
+
+      it('shows an error when the rule is not found', async () => {
+        mockFetchJSON.mockResolvedValue({ data: { groups: [{ ...group, rules: [otherRule] }] } });
+        renderOnPage(['AlertingRule', ruleID]);
+        await selectMenuItem(/Alerting rule/);
+        expect(
+          await screen.findByText('Failed to find definition YAML for alerting rule'),
+        ).toBeVisible();
+      });
+    });
+
+    describe('for a managed cluster', () => {
+      const kind = 'cluster.open-cluster-management.io~v1~ManagedCluster';
+      const cluster = {
+        kind: 'ManagedCluster',
+        metadata: { managedFields: [{}], name: 'cluster-1' },
+      };
+
+      it('attaches the cluster and its cluster info', async () => {
+        mockFetchJSON.mockResolvedValue({
+          kind: 'ManagedClusterInfo',
+          metadata: { managedFields: [{}], name: 'cluster-1' },
+        });
+        const { getState } = renderOnPage([kind, 'cluster-1'], { resource: cluster });
+        await openMenu();
+        expect(menuItems()).toEqual(['Attach cluster info', 'Upload from computer']);
+        fireEvent.click(screen.getByRole('menuitem', { name: /Attach cluster info/ }));
+
+        await waitFor(() => expect(attachments(getState)).toHaveLength(2));
+        expect(mockFetchJSON).toHaveBeenCalledWith(
+          '/api/kubernetes/apis/internal.open-cluster-management.io/v1beta1/namespaces/cluster-1/managedclusterinfos/cluster-1',
+          'get',
+          expect.any(Object),
+        );
+        expect(attachments(getState)).toEqual([
+          expect.objectContaining({
+            kind,
+            value: 'kind: ManagedCluster\nmetadata:\n  name: cluster-1',
+          }),
+          expect.objectContaining({
+            kind: 'ManagedClusterInfo',
+            namespace: 'cluster-1',
+            value: 'kind: ManagedClusterInfo\nmetadata:\n  name: cluster-1',
+          }),
+        ]);
+      });
+
+      it('shows an error when the cluster info cannot be fetched', async () => {
+        mockFetchJSON.mockRejectedValue('Forbidden');
+        renderOnPage([kind, 'cluster-1'], { resource: cluster });
+        await selectMenuItem(/Attach cluster info/);
+        expect(await screen.findByText('Error fetching cluster info: Forbidden')).toBeVisible();
+      });
+    });
+
+    describe('uploading a file', () => {
+      const upload = async (file: File) => {
+        await selectMenuItem('Upload from computer');
+        fireEvent.change(screen.getByTestId('ols-plugin__file-upload'), {
+          target: { files: [file] },
+        });
+      };
+
+      it('opens the file chooser', async () => {
+        renderOnPage([undefined]);
+        const openFileChooser = vi.spyOn(screen.getByTestId('ols-plugin__file-upload'), 'click');
+        await selectMenuItem('Upload from computer');
+        expect(openFileChooser).toHaveBeenCalled();
+      });
+
+      it('attaches the YAML file, named after the resource and the file', async () => {
+        const { getState } = renderOnPage([undefined]);
+        const yaml = 'kind: Deployment\nmetadata:\n  name: my-deploy\n  namespace: my-ns\n';
+        await upload(new File([yaml], 'deploy.yaml'));
+
+        await waitFor(() => expect(attachments(getState)).toHaveLength(1));
+        expect(attachments(getState)[0]).toMatchObject({
+          attachmentType: AttachmentTypes.YAML,
+          kind: 'Deployment',
+          name: 'my-deploy (deploy.yaml)',
+          namespace: 'my-ns',
+          value: yaml,
+        });
+      });
+
+      it('names the attachment after the file when the YAML has no name or kind', async () => {
+        const { getState } = renderOnPage([undefined]);
+        await upload(new File(['replicas: 3\n'], 'values.yaml'));
+        await waitFor(() => expect(attachments(getState)).toHaveLength(1));
+        expect(attachments(getState)[0]).toMatchObject({ kind: '?', name: 'values.yaml' });
+      });
+
+      [
+        ['is not YAML', 'key: [unclosed'],
+        ['is not a YAML object', 'just a string'],
+      ].forEach(([description, content]) => {
+        it(`shows an error when the file ${description}`, async () => {
+          const { getState } = renderOnPage([undefined]);
+          await upload(new File([content], 'bad.yaml'));
+          expect(await screen.findByText('Uploaded file is not valid YAML')).toBeVisible();
+          expect(attachments(getState)).toEqual([]);
+        });
+      });
+
+      it('rejects files larger than 1 MB', async () => {
+        const { getState } = renderOnPage([undefined]);
+        await upload(new File(['x'.repeat(1024 * 1024 + 1)], 'big.yaml'));
+        expect(screen.getByText('Uploaded file is too large. Max size is 1 MB.')).toBeVisible();
+        expect(attachments(getState)).toEqual([]);
+      });
+
+      it('hides the error when it is closed', async () => {
+        renderOnPage([undefined]);
+        await upload(new File(['x'.repeat(1024 * 1024 + 1)], 'big.yaml'));
+        fireEvent.click(screen.getByRole('button', { name: /Close Danger alert/ }));
+        expect(screen.queryByText('Failed to attach')).not.toBeInTheDocument();
+      });
     });
   });
 });
