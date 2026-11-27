@@ -11,6 +11,10 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
+    execArgv: [
+      '--import',
+      new URL('./unit-tests/resolve-react-jsx-runtime.mjs', import.meta.url).href,
+    ],
     // Testing Library only cleans up the DOM after each test automatically when globals are on
     globals: true,
     include: ['unit-tests/**/*.test.{ts,tsx}'],

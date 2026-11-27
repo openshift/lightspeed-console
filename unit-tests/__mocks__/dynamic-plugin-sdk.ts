@@ -3,6 +3,8 @@ import { vi } from 'vitest';
 
 // Stands in for the console SDK, which is only available inside the console. Tests can override
 // the return value of any vi.fn() here with vi.mocked(...).
+export const consoleFetch = vi.fn();
+
 export const consoleFetchJSON = Object.assign(vi.fn(), { post: vi.fn() });
 
 export const consoleFetchText = vi.fn();
