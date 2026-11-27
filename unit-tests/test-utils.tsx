@@ -1,10 +1,12 @@
+import { Map as ImmutableMap } from 'immutable';
 import * as React from 'react';
 import { Provider } from 'react-redux';
 import { act, fireEvent, render, RenderOptions } from '@testing-library/react';
 import { vi } from 'vitest';
 
-import { OLSAction } from '../src/redux-actions';
+import { chatHistoryPush, chatHistoryUpdateTool, OLSAction } from '../src/redux-actions';
 import reducer, { OLSState, State } from '../src/redux-reducers';
+import { Tool } from '../src/types';
 
 // Like Testing Library's renderHook, which it only includes from v13, which requires React 18
 export const renderHook = <Result,>(
@@ -83,6 +85,24 @@ export const advanceTimers = (ms = 0) =>
   act(async () => {
     await vi.advanceTimersByTimeAsync(ms);
   });
+
+// Actions that add an AI chat entry with the given tools, in the same way as Prompt does while
+// streaming a response
+export const chatEntryWithTools = (
+  id: string,
+  tools: Record<string, Partial<Tool>>,
+): OLSAction[] => [
+  chatHistoryPush({
+    id,
+    isCancelled: false,
+    isStreaming: false,
+    isTruncated: false,
+    text: '',
+    tools: ImmutableMap(),
+    who: 'ai',
+  }),
+  ...Object.entries(tools).map(([toolID, tool]) => chatHistoryUpdateTool(id, toolID, tool)),
+];
 
 // For tests of components that throw while rendering. Silences the errors that React logs, and that
 // jsdom reports when React rethrows the error, and returns the console.error spy and a function to
