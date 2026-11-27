@@ -26,7 +26,6 @@ const CopyAction: React.FC<Props> = ({ className, value }) => {
         setCopied();
       }}
       onTooltipHidden={setNotCopied}
-      textId="code-content"
       variant="plain"
     >
       {isCopied ? t('Copied') : t('Copy to clipboard')}
