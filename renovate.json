@@ -44,7 +44,8 @@
         "eslint",
         "fast-uri",
         "react-markdown",
-        "remark-gfm"
+        "remark-gfm",
+        "uuid"
       ],
       "matchUpdateTypes": ["major"],
       "enabled": false
