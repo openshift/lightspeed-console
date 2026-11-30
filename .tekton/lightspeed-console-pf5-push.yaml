@@ -247,6 +247,8 @@ spec:
         value: $(tasks.clone-repository.results.url)
       - name: BUILDAH_FORMAT
         value: $(params.buildah-format)
+      - name: CONTEXTUALIZE_SBOM
+        value: "false"
       - name: SOURCE_ARTIFACT
         value: $(tasks.prefetch-dependencies.results.SOURCE_ARTIFACT)
       - name: IMAGE_APPEND_PLATFORM
