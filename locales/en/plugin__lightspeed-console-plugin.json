@@ -120,6 +120,7 @@
   "The OpenShift Lightspeed service is not yet ready to receive requests. If this message persists, please check the OLSConfig.": "The OpenShift Lightspeed service is not yet ready to receive requests. If this message persists, please check the OLSConfig.",
   "The tool <1>{{name}}</1> was requested with arguments <3>{{argsFormatted}}</3> but was rejected.": "The tool <1>{{name}}</1> was requested with arguments <3>{{argsFormatted}}</3> but was rejected.",
   "The tool <1>{{name}}</1> was requested with no arguments but was rejected.": "The tool <1>{{name}}</1> was requested with no arguments but was rejected.",
+  "The visualization is not available": "The visualization is not available",
   "Tool call rejected": "Tool call rejected",
   "Tool output": "Tool output",
   "Total size of attachments exceeds {{max}} characters.": "Total size of attachments exceeds {{max}} characters.",
