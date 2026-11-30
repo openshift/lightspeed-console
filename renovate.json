@@ -38,6 +38,7 @@
     },
     {
       "matchPackageNames": [
+        "@testing-library/react",
         "@types/node",
         "@types/react",
         "@patternfly/*",
