@@ -35,7 +35,7 @@
     "@types/react-redux": "7.1.35",
     "copy-webpack-plugin": "14.0.0",
     "css-loader": "7.1.5",
-    "dompurify": "3.4.17",
+    "dompurify": "3.4.18",
     "immutable": "3.8.4",
     "js-yaml": "4.3.2",
     "lodash": "4.18.1",
