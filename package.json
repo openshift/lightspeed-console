@@ -82,7 +82,7 @@
   "overrides": {
     "dompurify": "3.4.18",
     "monaco-editor": "0.57.0",
-    "parse5": "^8.1.1",
+    "parse5": "8.1.1",
     "react": "17.0.2",
     "react-dom": "17.0.2",
     "uri-js": "npm:fast-uri@3.1.9"
