@@ -8,6 +8,7 @@ metadata:
     build.appstudio.redhat.com/commit_sha: '{{revision}}'
     build.appstudio.redhat.com/target_branch: '{{target_branch}}'
     pipelinesascode.tekton.dev/max-keep-runs: '3'
+    # Rebuild when anything that ends up in the image changes
     pipelinesascode.tekton.dev/on-cel-expression: |
       event == "push" &&
       (".dockerignore".pathChanged() ||
