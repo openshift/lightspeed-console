@@ -133,6 +133,17 @@ interactive MCP App UIs and OLS-native tool visualizations.
 
 27. Tools with error status must not render their OLS tool UI component.
 
+28. When a successful tool result carries an `olsToolUiID` but no matching
+    `ols.tool-ui` extension is registered (for example, because the console
+    plugin that provides the component is not present where the OpenShift
+    Lightspeed console plugin runs), the plugin must render an informational
+    notice in place of the tool UI ("The visualization is not available.")
+    rather than silently omitting the visualization. The notice must only
+    appear after the `ols.tool-ui` extension mapping has resolved, since an
+    unmatched ID before resolution means "not yet known", not "unsupported".
+    Errored tools and tools without an `olsToolUiID` remain excluded from the
+    tool UI render list.
+
 ## Constraints
 
 1. The MCP App iframe is sandboxed to `allow-scripts` only. It cannot
