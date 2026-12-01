@@ -93,7 +93,7 @@ spec:
               # optional platform-specific binding packages at runtime
               # (matches the ITS lint task after the vitest migration).
               npx -y npm@11.21.1 ci --no-fund
-              NODE_OPTIONS=--max-old-space-size=4096 npm run test-coverage
+              NODE_OPTIONS=--max-old-space-size=4096 npm run test-coverage -- --maxWorkers=4
           - name: upload-coverage
             env:
               # Only the upload step receives the Codecov token.
