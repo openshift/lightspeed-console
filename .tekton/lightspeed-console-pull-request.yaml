@@ -7,16 +7,21 @@ metadata:
     build.appstudio.redhat.com/pull_request_number: '{{pull_request_number}}'
     build.appstudio.redhat.com/target_branch: '{{target_branch}}'
     pipelinesascode.tekton.dev/max-keep-runs: '3'
+    # Build for changes to the image or to files used by the integration test pipeline
     pipelinesascode.tekton.dev/on-cel-expression: |
       event == "pull_request" &&
       (".dockerignore".pathChanged() ||
+      ".eslintrc.yml".pathChanged() ||
       ".npmrc".pathChanged() ||
+      ".prettierrc.yml".pathChanged() ||
+      ".stylelintrc.yaml".pathChanged() ||
       ".tekton/***".pathChanged() ||
       "branches/***".pathChanged() ||
       "console-extensions.json".pathChanged() ||
       "Dockerfile".pathChanged() ||
       "entrypoint.sh".pathChanged() ||
       "i18n-scripts/***".pathChanged() ||
+      "i18next-parser.config.js".pathChanged() ||
       "LICENSE".pathChanged() ||
       "locales/***".pathChanged() ||
       "package*".pathChanged() ||
@@ -29,6 +34,7 @@ metadata:
       "types.d.ts".pathChanged() ||
       "ubi.repo".pathChanged() ||
       "unit-tests/***".pathChanged() ||
+      "vitest.config.mts".pathChanged() ||
       "webpack.config.ts".pathChanged())
   creationTimestamp:
   labels:
