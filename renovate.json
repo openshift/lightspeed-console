@@ -2,6 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "prHourlyLimit": 10,
   "timezone": "UTC",
+  "ignoreDeps": ["react-router"],
   "rangeStrategy": "pin",
   "lockFileMaintenance": {
     "enabled": false
@@ -33,7 +34,7 @@
       ]
     },
     {
-      "matchPackageNames": ["react", "react-dom", "react-i18next", "react-redux", "react-router"],
+      "matchPackageNames": ["react", "react-dom", "react-i18next", "react-redux"],
       "enabled": false
     },
     {
