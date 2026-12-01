@@ -95,6 +95,12 @@ All conversation state (chat history, attachments, etc.) is managed in Redux.
 - After adding or changing UI text, update locale files by running
   `npm run i18n`
 
+### Dependencies
+
+- Always pin exact versions in `package.json` (e.g. `"8.1.1"`, not `"^8.1.1"`),
+  including `overrides` entries. Renovate is configured to pin and will open PRs
+  to pin any ranges.
+
 ### Running
 
 - Dependencies are installed by running `npm install`
