@@ -15,7 +15,6 @@ parserOptions:
   sourceType: module
 plugins:
   - i18next
-  - prettier
   - react
   - '@typescript-eslint'
 root: true
@@ -68,7 +67,6 @@ rules:
   prefer-arrow-callback: 'error'
   prefer-const: 'error'
   prefer-template: 'error'
-  prettier/prettier: 'error'
   radix: 'error'
   react/jsx-fragments: 'error'
   react/jsx-no-useless-fragment: 'error'
