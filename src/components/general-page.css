@@ -14,7 +14,7 @@
 }
 
 .ols-plugin__attachment-modal-actions {
-  margin-top: var(--pf-v5-global--spacer--lg)
+  margin-top: var(--pf-v5-global--spacer--lg);
 }
 
 .ols-plugin__chat-entry {
