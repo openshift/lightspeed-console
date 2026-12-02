@@ -61,7 +61,8 @@ functionality and attachment-related tests in headless mode.
 
 ### Available test tags
 
-- `@core` - Core functionality (opening chat, sending prompts, basic interactions)
+- `@core` - Core functionality (opening chat, sending prompts, basic
+  interactions)
 - `@response` - Streamed response handling
 - `@hitl` - Human-in-the-loop tool approval
 - `@feedback` - User feedback forms
