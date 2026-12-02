@@ -9,18 +9,21 @@
 /* Add space at bottom of web console pages, so that the OLS button doesn't obscure other elements.
    These rules should be removed if we move the button location. */
 /* stylelint-disable-next-line selector-disallowed-list */
-.co-dashboard-body, .co-m-list .co-m-pane__body:last-of-type, .co-m-page__body .co-m-pane__body:last-of-type {
+.co-dashboard-body,
+.co-m-list .co-m-pane__body:last-of-type,
+.co-m-page__body .co-m-pane__body:last-of-type {
   padding-bottom: var(--popover-button-size);
 }
 
 .ols-plugin__popover {
   background-color: var(--pf-t--global--background--color--primary--default);
-  border: var(--pf-t--global--border--width--regular) solid var(--pf-t--global--border--color--default);
+  border: var(--pf-t--global--border--width--regular) solid
+    var(--pf-t--global--border--color--default);
 }
 
 .ols-plugin__popover--collapsed {
-  height: calc(100% - 2*var(--popover-bottom));
-  width: calc(100% - 2*var(--popover-margin));
+  height: calc(100% - 2 * var(--popover-bottom));
+  width: calc(100% - 2 * var(--popover-margin));
 }
 
 /* --pf-t--global--breakpoint--md */
@@ -51,7 +54,7 @@
   margin-bottom: var(--popover-bottom);
   margin-right: var(--popover-margin);
   overflow: hidden;
-  width: calc(100% - 2*var(--popover-margin));
+  width: calc(100% - 2 * var(--popover-margin));
 }
 
 button.ols-plugin__popover-button {
@@ -75,7 +78,8 @@ button.ols-plugin__popover-button--dark {
   background-image: url('../assets/logo-dark.svg');
 }
 
-.ols-plugin__popover-close, .ols-plugin__popover-control {
+.ols-plugin__popover-close,
+.ols-plugin__popover-control {
   font-size: 1rem;
 }
 
