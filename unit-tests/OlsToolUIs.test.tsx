@@ -99,7 +99,7 @@ describe('OlsToolUIs', () => {
     }
   });
 
-  it('renders nothing for a successful tool whose UI cannot resolve', () => {
+  it('renders the unsupported notice for a successful tool whose UI cannot resolve', () => {
     // No extension registered, e.g. a console whose monitoring plugin does
     // not ship the ols.tool-ui extension.
     delete toolUIMapping['mcp-obs/show-timeseries'];
@@ -111,7 +111,7 @@ describe('OlsToolUIs', () => {
       }),
     });
 
-    expect(screen.queryByText('The visualization is not available')).not.toBeInTheDocument();
+    expect(screen.getByText('The visualization is not available')).toBeInTheDocument();
     expect(screen.queryByTestId('resolved-tool-ui')).not.toBeInTheDocument();
   });
 
