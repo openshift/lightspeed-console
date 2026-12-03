@@ -59,7 +59,7 @@ spec:
           - name: SNAPSHOT
         steps:
           - name: get-snapshot-images
-            image: registry.redhat.io/openshift4/ose-cli-rhel9:v4.17
+            image: registry.redhat.io/openshift4/ose-cli-rhel9:v4.22
             env:
               - name: SNAPSHOT
                 value: $(params.SNAPSHOT)
