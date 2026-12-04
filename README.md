@@ -24,8 +24,6 @@ and enabled in the console operator config by a cluster administrator.
 
 ## Development
 
-### Option 1: Local
-
 In one terminal window, run:
 
 1. `npm install`
@@ -49,7 +47,7 @@ If your Lightspeed service is running locally on `http://localhost:8080`, the
 `start-console.sh` script includes a proxy configuration that routes requests
 through the console, avoiding CORS issues.
 
-#### Running start-console with Apple silicon and podman
+### Running start-console with Apple silicon and podman
 
 If you are using podman on a Mac with Apple silicon, `npm run start-console`
 might fail since it runs an amd64 image. You can work around the problem with
@@ -62,29 +60,6 @@ sudo -i
 rpm-ostree install qemu-user-static
 systemctl reboot
 ```
-
-### Option 2: Docker + VSCode Remote Container
-
-Make sure the
-[Remote Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-extension is installed. This method uses Docker Compose where one container is
-the OpenShift console and the second container is the plugin. It requires that
-you have access to an existing OpenShift cluster. After the initial build, the
-cached containers will help you start developing in seconds.
-
-1. Create a `dev.env` file inside the `.devcontainer` folder with the correct
-   values for your cluster:
-
-```bash
-OC_PLUGIN_NAME=openshift-console-plugin
-OC_URL=https://api.example.com:6443
-OC_USER=kubeadmin
-OC_PASS=<password>
-```
-
-2. `(Ctrl+Shift+P) => Remote Containers: Open Folder in Container...`
-3. `npm run start`
-4. Navigate to <http://localhost:9000>
 
 ## Docker image
 
