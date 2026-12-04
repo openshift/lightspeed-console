@@ -1,5 +1,4 @@
 .claude/settings.local.json
-.devcontainer/dev.env
 .DS_Store
 .env
 .nodeenv
