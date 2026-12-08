@@ -87,7 +87,7 @@ and communicates with the OLS backend service via the console's plugin proxy.
 | `package.json` | Project metadata, dependencies, scripts. Name: `lightspeed-console-plugin` |
 | `webpack.config.ts` | Webpack 5 config using `ConsoleRemotePlugin` for Module Federation. Production: hashed bundle names, minimization, deterministic chunk IDs. Dev: source maps, HMR on port 9001. |
 | `tsconfig.json` | TypeScript config targeting ES2020, React JSX. Strict mode enabled. |
-| `.eslintrc.yml` | ESLint config: recommended + react + react-hooks + typescript + i18next + prettier |
+| `.oxlintrc.json` | oxlint config: correctness rules + react + typescript + jsx-a11y + vitest, plus `eslint-plugin-i18next` and `oxlint-plugin-eslint` (ESLint core rules oxlint lacks) loaded as JS plugins |
 | `.prettierrc.yml` | Prettier config: 100 char width, single quotes, trailing commas |
 | `.stylelintrc.yaml` | Stylelint config: no hex colors (use PF design tokens), selector must match `ols-plugin__*` |
 | `vitest.config.mts` | Vitest config: runs `unit-tests/**/*.test.{ts,tsx}` in the Node environment by default, with `unit-tests/setup.ts` as the setup file and the console SDK aliased to `unit-tests/__mocks__/dynamic-plugin-sdk.ts` |

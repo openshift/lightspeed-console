@@ -1,4 +1,4 @@
-/* eslint-disable no-console */
+/* oxlint-disable no-console */
 import { chromium, type FullConfig } from '@playwright/test';
 import { execFileSync, execSync } from 'child_process';
 import * as fs from 'fs';
@@ -193,7 +193,7 @@ spec:
         .split('\n')
         .filter(Boolean)
         .filter((name) =>
-          /^clusterserviceversion\.operators\.coreos\.com\/lightspeed-operator\./.test(name),
+          name.startsWith('clusterserviceversion.operators.coreos.com/lightspeed-operator.'),
         );
       if (csvNames.length !== 1) {
         throw new Error(

@@ -68,7 +68,9 @@ All conversation state (chat history, attachments, etc.) is managed in Redux.
 - Avoid excessive comments that add little value
 - End lines with semicolons
 - Prefer single quotes for strings
-- Further coding style details are defined in `.eslintrc.yml` and
+- Sort JSX props alphabetically (case-insensitive). This isn't enforced by the
+  linter.
+- Further coding style details are defined in `.oxlintrc.json` and
   `.prettierrc.yml`
 
 ### Linting
@@ -76,7 +78,7 @@ All conversation state (chat history, attachments, etc.) is managed in Redux.
 - Run `npm run lint-fix` before considering any code change ready to push - CI
   runs a lint check before e2e tests, so unlinted code will fail the CI pipeline
 - ALWAYS use `npm run lint-fix` instead of `npm run lint`. The `lint-fix`
-  command automatically fixes most ESLint, Prettier, and Stylelint issues
+  command automatically fixes most oxlint, Prettier, and Stylelint issues
 - Only use `npm run lint` if you specifically need to check for errors without
   fixing them
 

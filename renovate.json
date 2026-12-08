@@ -43,7 +43,6 @@
         "@types/node",
         "@types/react",
         "@patternfly/*",
-        "eslint",
         "fast-uri",
         "immutable",
         "react-markdown",
@@ -67,9 +66,9 @@
     {
       "groupName": "lint",
       "matchPackageNames": [
-        "@typescript-eslint/*",
-        "eslint",
-        "eslint-*",
+        "eslint-plugin-i18next",
+        "oxlint",
+        "oxlint-plugin-eslint",
         "prettier",
         "stylelint",
         "stylelint-*"

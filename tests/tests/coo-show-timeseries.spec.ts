@@ -192,7 +192,7 @@ test.describe.serial('COO: show_timeseries', { tag: '@coo' }, () => {
         .locator(SEL.chatPanel)
         .innerHTML()
         .catch(() => 'panel gone');
-      // eslint-disable-next-line no-console
+      // oxlint-disable-next-line no-console
       console.log(`CHAT PANEL DOM AT FAILURE:\n${html.slice(0, 5000)}`);
     }
   });

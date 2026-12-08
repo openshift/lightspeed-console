@@ -82,7 +82,7 @@ describe('MCPApp', () => {
       expect(screen.getByText('Loading MCP App...')).toBeVisible();
       expect(mockPost).toHaveBeenCalledWith(
         RESOURCES_ENDPOINT,
-        // eslint-disable-next-line camelcase
+        // oxlint-disable-next-line eslint-js/camelcase
         { resource_uri: 'ui://pods', server_name: 'my-server' },
         expect.any(Object),
       );
@@ -142,7 +142,7 @@ describe('MCPApp', () => {
     it('sends the theme and the tool input and result once the app is initialized', async () => {
       mockServer({
         toolCall: () =>
-          // eslint-disable-next-line camelcase
+          // oxlint-disable-next-line eslint-js/camelcase
           Promise.resolve({ ...toolResponse, is_error: true, structured_content: { pods: 2 } }),
       });
       const { postMessage, receive, sentMessages } = await renderLoadedApp();
@@ -151,7 +151,7 @@ describe('MCPApp', () => {
 
       expect(mockPost).toHaveBeenLastCalledWith(
         TOOLS_ENDPOINT,
-        // eslint-disable-next-line camelcase
+        // oxlint-disable-next-line eslint-js/camelcase
         { arguments: { namespace: 'my-ns' }, server_name: 'my-server', tool_name: 'list_pods' },
         expect.any(Object),
       );
@@ -197,7 +197,7 @@ describe('MCPApp', () => {
 
       expect(mockPost).toHaveBeenLastCalledWith(
         TOOLS_ENDPOINT,
-        // eslint-disable-next-line camelcase
+        // oxlint-disable-next-line eslint-js/camelcase
         { arguments: { name: 'my-pod' }, server_name: 'my-server', tool_name: 'get_pod' },
         expect.any(Object),
       );
