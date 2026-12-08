@@ -47,6 +47,7 @@
         "fast-uri",
         "react-markdown",
         "remark-gfm",
+        "typescript",
         "uuid"
       ],
       "matchUpdateTypes": ["major"],
