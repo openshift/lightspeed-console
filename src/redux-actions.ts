@@ -117,7 +117,6 @@ export const userFeedbackSetText = (entryIndex: number, text: string) =>
 
 export const importCodeBlock = (code: CodeBlock) => action(ActionType.ImportCodeBlock, { code });
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const actions = {
   addContextEvent,
   attachmentDelete,

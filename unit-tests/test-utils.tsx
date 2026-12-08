@@ -15,7 +15,7 @@ export { renderHook };
 // Minimal Redux store that uses the real OLS reducer, so components see the same state shape the
 // console provides
 const createStore = (actions: OLSAction[]) => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line typescript/no-explicit-any
   const initialOLSState = reducer(undefined as OLSState, { type: '' } as any);
   let state: State = {
     plugins: { ols: actions.reduce(reducer, initialOLSState) },

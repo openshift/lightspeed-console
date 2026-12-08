@@ -280,7 +280,7 @@ describe('GeneralPage', () => {
     });
 
     it('lists the referenced documents that have valid URLs', () => {
-      /* eslint-disable camelcase */
+      /* oxlint-disable eslint-js/camelcase */
       renderPage([
         aiEntry('Answer', {
           references: [
@@ -290,7 +290,7 @@ describe('GeneralPage', () => {
           ],
         }),
       ]);
-      /* eslint-enable camelcase */
+      /* oxlint-enable eslint-js/camelcase */
       expect(within(aiMessage()).getByRole('link', { name: /Pods/ })).toHaveAttribute(
         'href',
         'https://docs.example/pods',
@@ -377,7 +377,7 @@ describe('GeneralPage', () => {
         fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Very helpful' } });
         fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
 
-        /* eslint-disable camelcase */
+        /* oxlint-disable eslint-js/camelcase */
         expect(mockPost).toHaveBeenCalledWith(
           '/api/proxy/plugin/lightspeed-console-plugin/ols/v1/feedback',
           {
@@ -400,7 +400,7 @@ describe('GeneralPage', () => {
           expect.any(Object),
           5 * 60 * 1000,
         );
-        /* eslint-enable camelcase */
+        /* oxlint-enable eslint-js/camelcase */
         expect(await screen.findByText(/Thank you/)).toBeVisible();
       });
     });
@@ -411,9 +411,9 @@ describe('GeneralPage', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Good response' }));
       fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
       expect(mockPost.mock.calls[0][1]).toMatchObject({
-        // eslint-disable-next-line camelcase
+        // oxlint-disable-next-line eslint-js/camelcase
         user_feedback: '',
-        // eslint-disable-next-line camelcase
+        // oxlint-disable-next-line eslint-js/camelcase
         user_question: 'Why is my pod failing?',
       });
       expect(await screen.findByText(/Thank you/)).toBeVisible();

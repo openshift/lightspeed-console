@@ -1,0 +1,115 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "browser": true,
+    "builtin": true,
+    "es2021": true
+  },
+  "ignorePatterns": ["dist/", "node_modules/"],
+  "jsPlugins": [
+    "eslint-plugin-i18next",
+    { "name": "eslint-js", "specifier": "oxlint-plugin-eslint" }
+  ],
+  "overrides": [
+    {
+      "files": ["unit-tests/**"],
+      "rules": {
+        "i18next/no-literal-string": "off"
+      }
+    }
+  ],
+  "plugins": ["jsx-a11y", "oxc", "react", "typescript", "unicorn", "vitest"],
+  "rules": {
+    "array-callback-return": ["error", { "checkForEach": true }],
+    "arrow-body-style": "error",
+    "capitalized-comments": ["error", "always", { "ignoreConsecutiveComments": true }],
+    "curly": ["error", "all"],
+    "default-case": "error",
+    "default-case-last": "error",
+    "eqeqeq": "error",
+    "eslint-js/camelcase": "error",
+    "eslint-js/dot-notation": "error",
+    "eslint-js/require-atomic-updates": "error",
+    "guard-for-in": "error",
+    "i18next/no-literal-string": [
+      "error",
+      {
+        "framework": "react",
+        "jsx-attributes": {
+          "include": [
+            "alt",
+            "aria-.+",
+            "closeBtnAriaLabel",
+            "description",
+            "label",
+            "placeholder",
+            "title",
+            "toggleText",
+            "tooltipContent"
+          ]
+        },
+        "mode": "jsx-only"
+      }
+    ],
+    "jsx-a11y/aria-role": ["error", { "ignoreNonDOM": true }],
+    "no-alert": "error",
+    "no-array-constructor": "error",
+    "no-caller": "error",
+    "no-case-declarations": "error",
+    "no-console": "error",
+    "no-duplicate-imports": "error",
+    "no-else-return": "error",
+    "no-empty": "error",
+    "no-fallthrough": "error",
+    "no-negated-condition": "error",
+    "no-promise-executor-return": "error",
+    "no-prototype-builtins": "error",
+    "no-regex-spaces": "error",
+    "no-return-assign": "error",
+    "no-self-compare": "error",
+    "no-sequences": "error",
+    "no-shadow": "error",
+    "no-template-curly-in-string": "error",
+    "no-underscore-dangle": "error",
+    "no-unmodified-loop-condition": "error",
+    "no-unneeded-ternary": "error",
+    "no-unreachable-loop": "error",
+    "no-unused-vars": "error",
+    "no-use-before-define": "error",
+    "no-useless-return": "error",
+    "no-var": "error",
+    "object-shorthand": "error",
+    "prefer-arrow-callback": "error",
+    "prefer-const": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
+    "prefer-template": "error",
+    "radix": "error",
+    "react/display-name": "error",
+    "react/exhaustive-deps": "warn",
+    "react/incompatible-library": "warn",
+    "react/jsx-fragments": "error",
+    "react/jsx-no-comment-textnodes": "error",
+    "react/jsx-no-target-blank": "error",
+    "react/jsx-no-useless-fragment": "error",
+    "react/no-unescaped-entities": "error",
+    "react/no-unknown-property": "error",
+    "react/no-unstable-nested-components": "error",
+    "react/rules-of-hooks": "error",
+    "react/self-closing-comp": ["error", { "html": false }],
+    "react/unsupported-syntax": "warn",
+    "sort-imports": ["error", { "ignoreCase": true, "ignoreDeclarationSort": true }],
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/no-unsafe-function-type": "error",
+    "vitest/require-mock-type-parameters": "off",
+    "yoda": "error"
+  }
+}

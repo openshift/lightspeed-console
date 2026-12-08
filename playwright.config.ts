@@ -7,7 +7,7 @@ const hasGlobalSetup = !process.env.SKIP_OLS_SETUP;
 const storageState = hasGlobalSetup || fs.existsSync(authStateFile) ? authStateFile : undefined;
 
 if (!storageState) {
-  // eslint-disable-next-line no-console
+  // oxlint-disable-next-line no-console
   console.warn(
     `Warning: Auth state file "${authStateFile}" not found. Tests will run without stored authentication.`,
   );

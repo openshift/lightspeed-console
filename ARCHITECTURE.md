@@ -136,7 +136,7 @@ Other console plugins can interact with this plugin through:
 - **State**: Redux + Immutable.js
 - **Console SDK**: `@openshift-console/dynamic-plugin-sdk`
 - **Testing**: Playwright (e2e), Node built-in test runner (unit)
-- **Linting**: ESLint + Prettier + Stylelint
+- **Linting**: oxlint + Prettier + Stylelint
 
 ## Key Architectural Decisions
 

@@ -627,9 +627,9 @@ const Prompt: React.FC<PromptProps> = ({ isCompact, scrollIntoView }) => {
 
     const requestJSON = {
       attachments: attachments.valueSeq().map(toOLSAttachment),
-      // eslint-disable-next-line camelcase
+      // oxlint-disable-next-line eslint-js/camelcase
       conversation_id: conversationID,
-      // eslint-disable-next-line camelcase
+      // oxlint-disable-next-line eslint-js/camelcase
       media_type: 'application/json',
       mode: isTroubleshooting ? 'troubleshooting' : 'ask',
       query: pageContext ? `Context: ${pageContext}\n\n${query}` : query,
@@ -677,7 +677,6 @@ const Prompt: React.FC<PromptProps> = ({ isCompact, scrollIntoView }) => {
       const makeToolKey = (toolName: string, args: unknown) =>
         `${toolName}:${JSON.stringify(args)}`;
 
-      // eslint-disable-next-line no-constant-condition
       while (true) {
         const { value, done } = await reader.read();
         if (done) {
@@ -699,7 +698,7 @@ const Prompt: React.FC<PromptProps> = ({ isCompact, scrollIntoView }) => {
             try {
               json = JSON.parse(line);
             } catch (parseError) {
-              // eslint-disable-next-line no-console
+              // oxlint-disable-next-line no-console
               console.error(`Failed to parse JSON string "${line}"`, parseError);
             }
             if (json && json.event && json.data) {
@@ -784,7 +783,7 @@ const Prompt: React.FC<PromptProps> = ({ isCompact, scrollIntoView }) => {
                   }),
                 );
               } else {
-                // eslint-disable-next-line no-console
+                // oxlint-disable-next-line no-console
                 console.warn(`Unrecognized event in response stream:`, JSON.stringify(json));
               }
             }

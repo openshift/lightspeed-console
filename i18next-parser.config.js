@@ -1,7 +1,6 @@
-// eslint-disable-next-line @typescript-eslint/no-require-imports, no-undef
+// oxlint-disable-next-line typescript/no-require-imports
 const { CustomJSONLexer } = require('./i18n-scripts/lexers');
 
-// eslint-disable-next-line no-undef
 module.exports = {
   sort: true,
   createOldCatalogs: false,
