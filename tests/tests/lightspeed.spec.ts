@@ -17,7 +17,7 @@ const resourceRows = '[data-test-rows="resource-row"]';
 
 const setEditorContent = (page: Page, text: string) =>
   page.evaluate(
-    (t) => (window as any).monaco.editor.getModels()[0].setValue(t), // eslint-disable-line @typescript-eslint/no-explicit-any
+    (t) => (window as any).monaco.editor.getModels()[0].setValue(t), // oxlint-disable-line typescript/no-explicit-any
     text,
   );
 
@@ -629,11 +629,11 @@ test.describe('OLS UI', () => {
       await expect(previewModal).toContainText('kind: Event');
       await previewModal.locator('button').filter({ hasText: 'Dismiss' }).click();
 
-      /* eslint-disable camelcase */
+      /* oxlint-disable eslint-js/camelcase */
       const query = await interceptQuery(page, PROMPT_SUBMITTED, null, [
         { attachment_type: 'event', content_type: 'application/yaml' },
       ]);
-      /* eslint-enable camelcase */
+      /* oxlint-enable eslint-js/camelcase */
       await page.locator(promptInput).fill(PROMPT_SUBMITTED);
       await page.locator(promptInput).press('Enter');
       await query.received;
@@ -675,11 +675,11 @@ test.describe('OLS UI', () => {
       await expect(previewModal).toContainText('Most recent lines from the log for');
       await previewModal.locator('button').filter({ hasText: 'Dismiss' }).click();
 
-      /* eslint-disable camelcase */
+      /* oxlint-disable eslint-js/camelcase */
       const query = await interceptQuery(page, PROMPT_SUBMITTED, null, [
         { attachment_type: 'log', content_type: 'text/plain' },
       ]);
-      /* eslint-enable camelcase */
+      /* oxlint-enable eslint-js/camelcase */
       await page.locator(promptInput).fill(PROMPT_SUBMITTED);
       await page.locator(promptInput).press('Enter');
       await query.received;
@@ -835,12 +835,12 @@ metadata:
       await expect(m).toContainText('distributionInfo');
       await m.locator('button').filter({ hasText: 'Dismiss' }).click();
 
-      /* eslint-disable camelcase */
+      /* oxlint-disable eslint-js/camelcase */
       const query = await interceptQuery(page, PROMPT_SUBMITTED, null, [
         { attachment_type: 'yaml', content_type: 'application/yaml' },
         { attachment_type: 'yaml', content_type: 'application/yaml' },
       ]);
-      /* eslint-enable camelcase */
+      /* oxlint-enable eslint-js/camelcase */
       await page.locator(promptInput).fill(PROMPT_SUBMITTED);
       await page.locator(promptInput).press('Enter');
       await query.received;
@@ -980,13 +980,13 @@ metadata:
       await page.route('**/api/proxy/plugin/lightspeed-console-plugin/ols/authorized', (route) =>
         route.fulfill({
           status: 200,
-          /* eslint-disable camelcase */
+          /* oxlint-disable eslint-js/camelcase */
           json: {
             user_id: 'test-user-id',
             username: 'test-user',
             skip_user_id_check: false,
           },
-          /* eslint-enable camelcase */
+          /* oxlint-enable eslint-js/camelcase */
         }),
       );
 

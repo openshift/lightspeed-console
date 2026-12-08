@@ -122,7 +122,7 @@ adding or changing messages.
 
 ## Linting
 
-This project uses Prettier, ESLint, and Stylelint for code linting.
+This project uses Prettier, oxlint, and Stylelint for code linting.
 
 Run `npm run lint-fix` to lint and to automatically fix issues where possible.
 
