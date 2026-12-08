@@ -643,9 +643,9 @@ const Prompt: React.FC<PromptProps> = ({ scrollIntoView }) => {
 
       const requestJSON = {
         attachments: attachments.valueSeq().map(toOLSAttachment),
-        // eslint-disable-next-line camelcase
+        // oxlint-disable-next-line eslint-js/camelcase
         conversation_id: conversationID,
-        // eslint-disable-next-line camelcase
+        // oxlint-disable-next-line eslint-js/camelcase
         media_type: 'application/json',
         query: pageContext ? `Context: ${pageContext}\n\n${query}` : query,
       };
@@ -685,7 +685,6 @@ const Prompt: React.FC<PromptProps> = ({ scrollIntoView }) => {
         const makeToolKey = (toolName: string, args: unknown) =>
           `${toolName}:${JSON.stringify(args)}`;
 
-        // eslint-disable-next-line no-constant-condition
         while (true) {
           const { value, done } = await reader.read();
           if (done) {
@@ -707,7 +706,7 @@ const Prompt: React.FC<PromptProps> = ({ scrollIntoView }) => {
               try {
                 json = JSON.parse(line);
               } catch (parseError) {
-                // eslint-disable-next-line no-console
+                // oxlint-disable-next-line no-console
                 console.error(`Failed to parse JSON string "${line}"`, parseError);
               }
               if (json && json.event && json.data) {
@@ -729,14 +728,12 @@ const Prompt: React.FC<PromptProps> = ({ scrollIntoView }) => {
                   toolKeyToID.set(makeToolKey(toolName, args), id);
                   dispatch(chatHistoryUpdateTool(chatEntryID, id, { args, name: toolName }));
                 } else if (json.event === 'approval_required') {
-                  /* eslint-disable camelcase */
                   const {
                     approval_id: approvalID,
                     tool_args: args,
                     tool_description: description,
                     tool_name: toolName,
                   } = json.data;
-                  /* eslint-enable camelcase */
                   const toolCallID = toolKeyToID.get(makeToolKey(toolName, args));
                   if (toolCallID) {
                     dispatch(
@@ -792,7 +789,7 @@ const Prompt: React.FC<PromptProps> = ({ scrollIntoView }) => {
                     }),
                   );
                 } else {
-                  // eslint-disable-next-line no-console
+                  // oxlint-disable-next-line no-console
                   console.warn(`Unrecognized event in response stream:`, JSON.stringify(json));
                 }
               }
@@ -834,7 +831,7 @@ const Prompt: React.FC<PromptProps> = ({ scrollIntoView }) => {
   React.useEffect(() => {
     if (autoSubmit) {
       dispatch(setAutoSubmit(false));
-      // eslint-disable-next-line react-hooks/set-state-in-effect
+      // oxlint-disable-next-line react/set-state-in-effect
       onSubmit();
     }
   }, [autoSubmit, dispatch, onSubmit]);
@@ -881,6 +878,7 @@ const Prompt: React.FC<PromptProps> = ({ scrollIntoView }) => {
         <SplitItem isFilled>
           <TextArea
             aria-label={t('OpenShift Lightspeed prompt')}
+            // oxlint-disable-next-line jsx-a11y/no-autofocus
             autoFocus
             className="ols-plugin__chat-prompt-input"
             onChange={onChange}

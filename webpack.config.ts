@@ -1,14 +1,12 @@
-/* eslint-env node */
-
 import { DefinePlugin, Configuration as WebpackConfiguration } from 'webpack';
 import * as path from 'path';
 import { ConsoleRemotePlugin } from '@openshift-console/dynamic-plugin-sdk-webpack';
 
-// eslint-disable-next-line @typescript-eslint/no-require-imports
+// oxlint-disable-next-line typescript/no-require-imports
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 
 interface Configuration extends WebpackConfiguration {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line typescript/no-explicit-any
   devServer?: any;
 }
 

@@ -98,7 +98,7 @@ describe('Feedback', () => {
     });
     await click(screen.getByRole('button', { name: 'Submit' }));
 
-    /* eslint-disable camelcase */
+    /* oxlint-disable eslint-js/camelcase */
     expect(mockPost).toHaveBeenCalledWith(
       '/api/proxy/plugin/lightspeed-console-plugin/ols/v1/feedback',
       {
@@ -121,7 +121,7 @@ describe('Feedback', () => {
       expect.any(Object),
       5 * 60 * 1000,
     );
-    /* eslint-enable camelcase */
+    /* oxlint-enable eslint-js/camelcase */
     expect(await screen.findByText('Thank you for your feedback!')).toBeVisible();
     expect(userFeedback().isOpen).toBe(false);
     expect(screen.queryByText(FORM_TITLE)).not.toBeInTheDocument();
@@ -132,7 +132,7 @@ describe('Feedback', () => {
     renderFeedback();
     await click(thumbsDown());
     await click(screen.getByRole('button', { name: 'Submit' }));
-    // eslint-disable-next-line camelcase
+    // oxlint-disable-next-line eslint-js/camelcase
     expect(mockPost.mock.calls[0][1]).toMatchObject({ user_question: 'Why is my pod failing?' });
     expect(await screen.findByText('Thank you for your feedback!')).toBeVisible();
   });

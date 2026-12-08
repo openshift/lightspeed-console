@@ -1,4 +1,4 @@
-/* eslint-disable no-console */
+/* oxlint-disable no-console */
 import { gatherClusterArtifacts, oc } from './fixtures';
 
 const globalTeardown = async () => {
