@@ -45,6 +45,7 @@
         "@patternfly/*",
         "eslint",
         "fast-uri",
+        "immutable",
         "react-markdown",
         "remark-gfm",
         "typescript",
