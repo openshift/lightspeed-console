@@ -68,7 +68,7 @@ const AttachEventsModal: React.FC<Props> = ({ isOpen, kind, name, namespace, onC
   const yaml = dump(events.slice(-numEvents), { lineWidth: -1 }).trim();
 
   // Call onClose when the component is unmounted
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // oxlint-disable-next-line react/exhaustive-deps
   React.useEffect(() => onClose, []);
 
   React.useEffect(() => {

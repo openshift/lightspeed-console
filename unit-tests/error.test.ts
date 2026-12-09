@@ -4,7 +4,7 @@ import { FetchError, getFetchErrorMessage } from '../src/error';
 
 // Stub for the i18next t() function that performs interpolation like the real one
 const t = ((s: string, opts?: Record<string, unknown>) =>
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line typescript/no-explicit-any
   opts ? s.replace(/\{\{(\w+)\}\}/g, (_, key) => String(opts[key] ?? '')) : s) as any;
 
 describe('getFetchErrorMessage', () => {
