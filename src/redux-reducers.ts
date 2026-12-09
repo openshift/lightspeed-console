@@ -4,7 +4,7 @@ import { ActionType, OLSAction } from './redux-actions';
 import { isAttachmentChanged } from './attachments';
 import { Attachment } from './types';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// oxlint-disable-next-line typescript/no-explicit-any
 export type OLSState = ImmutableMap<string, any>;
 
 export type State = {

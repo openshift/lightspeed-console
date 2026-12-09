@@ -106,7 +106,7 @@ function safeOc(args: string[]): string | null {
   try {
     return oc(args);
   } catch (e: unknown) {
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.error(`oc ${args.slice(0, 3).join(' ')} failed: ${e}`);
     return null;
   }
@@ -171,12 +171,12 @@ export function gatherClusterArtifacts(): void {
         }
       }
     } catch (e: unknown) {
-      // eslint-disable-next-line no-console
+      // oxlint-disable-next-line no-console
       console.error(`Failed to parse pod JSON: ${e}`);
     }
   }
 
-  // eslint-disable-next-line no-console
+  // oxlint-disable-next-line no-console
   console.log(`Cluster artifacts gathered in ${clusterDir}`);
 }
 
@@ -267,7 +267,7 @@ export const test = base.extend<{ captureConsoleLogs: void }>({
 
       if (testInfo.status !== testInfo.expectedStatus && logs.length > 0) {
         logs.forEach(({ method, msg }) => {
-          // eslint-disable-next-line no-console
+          // oxlint-disable-next-line no-console
           console.log(`[console.${method}] ${msg}`);
         });
       }

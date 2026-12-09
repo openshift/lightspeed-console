@@ -33,7 +33,7 @@ import reducer, { OLSState } from '../src/redux-reducers';
 import { Attachment, ChatEntry } from '../src/types';
 
 const initState = (): OLSState =>
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line typescript/no-explicit-any
   reducer(undefined as any, { type: '' } as any);
 
 const attachment: Attachment = {
@@ -84,7 +84,7 @@ describe('reducer initialization', () => {
 describe('reducer returns state unchanged for unknown action', () => {
   it('returns the same state reference', () => {
     const state = initState();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     const next = reducer(state, { type: 'nonexistent' } as any);
     expect(next).toBe(state);
   });

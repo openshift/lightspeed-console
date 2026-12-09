@@ -37,7 +37,7 @@ const ToolApproval: React.FC<ToolApprovalCardProps> = ({ chatEntryID, tool, tool
     consoleFetchJSON
       .post(
         TOOL_APPROVAL_ENDPOINT,
-        // eslint-disable-next-line camelcase
+        // oxlint-disable-next-line eslint-js/camelcase
         { approval_id: tool.approvalID, approved: true },
         getRequestInitWithAuthHeader(),
         REQUEST_TIMEOUT,
@@ -59,7 +59,7 @@ const ToolApproval: React.FC<ToolApprovalCardProps> = ({ chatEntryID, tool, tool
     consoleFetchJSON
       .post(
         TOOL_APPROVAL_ENDPOINT,
-        // eslint-disable-next-line camelcase
+        // oxlint-disable-next-line eslint-js/camelcase
         { approval_id: tool.approvalID, approved: false },
         getRequestInitWithAuthHeader(),
         REQUEST_TIMEOUT,

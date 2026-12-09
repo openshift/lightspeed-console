@@ -104,7 +104,7 @@ const Feedback: React.FC<Props> = ({ conversationID, entryIndex }) => {
       ? `${query}\n---\nThe attachments that were sent with the prompt are shown below.\n${JSON.stringify(attachments.valueSeq().map(toOLSAttachment), null, 2)}`
       : query;
 
-    /* eslint-disable camelcase */
+    /* oxlint-disable eslint-js/camelcase */
     const requestJSON = {
       conversation_id: conversationID,
       llm_response: response,
@@ -112,7 +112,7 @@ const Feedback: React.FC<Props> = ({ conversationID, entryIndex }) => {
       user_feedback: text,
       user_question: userQuestion,
     };
-    /* eslint-enable camelcase */
+    /* oxlint-enable eslint-js/camelcase */
 
     consoleFetchJSON
       .post(USER_FEEDBACK_ENDPOINT, requestJSON, getRequestInitWithAuthHeader(), REQUEST_TIMEOUT)
@@ -130,6 +130,8 @@ const Feedback: React.FC<Props> = ({ conversationID, entryIndex }) => {
     <>
       <div className="ols-plugin__feedback">
         <Tooltip content={t('Good response')}>
+          {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events,
+              jsx-a11y/no-static-element-interactions */}
           <div
             className={`ols-plugin__response-action${
               sentiment === THUMBS_UP ? ' ols-plugin__response-action--selected' : ''
@@ -140,6 +142,8 @@ const Feedback: React.FC<Props> = ({ conversationID, entryIndex }) => {
           </div>
         </Tooltip>
         <Tooltip content={t('Bad response')}>
+          {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events,
+              jsx-a11y/no-static-element-interactions */}
           <div
             className={`ols-plugin__response-action${
               sentiment === THUMBS_DOWN ? ' ols-plugin__response-action--selected' : ''

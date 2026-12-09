@@ -374,7 +374,7 @@ const GeneralPage: React.FC<GeneralPageProps> = ({ onClose, onCollapse, onExpand
   // Scroll to bottom of chat after first render (when opening UI that already has chat history)
   React.useEffect(() => {
     scrollIntoView('instant');
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, []);
 
   const clearChat = React.useCallback(() => {
@@ -412,7 +412,7 @@ const GeneralPage: React.FC<GeneralPageProps> = ({ onClose, onCollapse, onExpand
       setCopied();
       setTimeout(setNotCopied, 2000);
     } catch (err) {
-      // eslint-disable-next-line no-console
+      // oxlint-disable-next-line no-console
       console.error('Failed to copy conversation to clipboard: ', err);
     }
   }, [chatHistory, setCopied, setNotCopied]);

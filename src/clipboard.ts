@@ -75,7 +75,7 @@ export const copyToClipboard = async (text: string): Promise<void> => {
   try {
     await navigator.clipboard.writeText(text);
   } catch (err) {
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.error('Failed to copy to clipboard: ', err);
   }
 };
@@ -92,7 +92,7 @@ export const copyMarkdownToClipboard = async (markdown: string): Promise<void> =
       ]);
       return;
     } catch (err) {
-      // eslint-disable-next-line no-console
+      // oxlint-disable-next-line no-console
       console.warn('Rich clipboard write failed, falling back to plain text: ', err);
     }
   }
