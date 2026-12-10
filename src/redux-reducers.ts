@@ -164,9 +164,6 @@ const reducer = (state: OLSState, action: OLSAction): OLSState => {
         ['chatHistory', action.payload.entryIndex, 'userFeedback', 'text'],
         action.payload.text,
       );
-
-    default:
-      break;
   }
   return state;
 };

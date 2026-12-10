@@ -27,7 +27,6 @@
     "arrow-body-style": "error",
     "capitalized-comments": ["error", "always", { "ignoreConsecutiveComments": true }],
     "curly": ["error", "all"],
-    "default-case": "error",
     "default-case-last": "error",
     "eqeqeq": "error",
     "eslint-js/camelcase": "error",
