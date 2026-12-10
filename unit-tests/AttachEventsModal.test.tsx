@@ -45,9 +45,7 @@ const renderModal = (props: Partial<React.ComponentProps<typeof AttachEventsModa
 
 const receive = (socket: FakeWebSocket, events: ReturnType<typeof event>[]) =>
   act(() => {
-    events.forEach((e) => {
-      socket.onmessage({ data: JSON.stringify(e) });
-    });
+    events.forEach((e) => socket.onmessage({ data: JSON.stringify(e) }));
   });
 
 const eventNames = (count: number) => Array.from({ length: count }, (_, i) => `event-${i + 1}`);

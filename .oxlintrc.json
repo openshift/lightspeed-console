@@ -23,7 +23,7 @@
   ],
   "plugins": ["jsx-a11y", "oxc", "react", "typescript", "unicorn", "vitest"],
   "rules": {
-    "array-callback-return": ["error", { "checkForEach": true }],
+    "array-callback-return": "error",
     "arrow-body-style": "error",
     "capitalized-comments": ["error", "always", { "ignoreConsecutiveComments": true }],
     "curly": ["error", "all"],
