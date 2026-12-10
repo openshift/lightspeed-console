@@ -36,9 +36,7 @@ const createStore = (actions: OLSAction[]) => {
   return {
     dispatch: (action: OLSAction) => {
       state = { ...state, plugins: { ols: reducer(state.plugins.ols, action) } };
-      listeners.forEach((listener) => {
-        listener();
-      });
+      listeners.forEach((listener) => listener());
       return action;
     },
     getState: () => state,

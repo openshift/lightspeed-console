@@ -17,9 +17,7 @@ const darkSchemeQuery = vi.hoisted(() => {
       listeners.delete(listener),
     setMatches: (matches: boolean) => {
       query.matches = matches;
-      listeners.forEach((listener) => {
-        listener({ matches });
-      });
+      listeners.forEach((listener) => listener({ matches }));
     },
   };
   window.matchMedia = ((media: string) =>
