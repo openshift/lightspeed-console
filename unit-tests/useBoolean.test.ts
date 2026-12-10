@@ -41,8 +41,6 @@ describe('useBoolean', () => {
     const { result } = renderHook(() => useBoolean(false));
     const callbacks = result.current.slice(1);
     act(() => result.current[1]());
-    result.current.slice(1).forEach((callback, i) => {
-      expect(callback).toBe(callbacks[i]);
-    });
+    result.current.slice(1).forEach((callback, i) => expect(callback).toBe(callbacks[i]));
   });
 });
