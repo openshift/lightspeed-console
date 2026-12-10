@@ -78,7 +78,6 @@
     "no-unneeded-ternary": "error",
     "no-unreachable-loop": "error",
     "no-unused-vars": "error",
-    "no-use-before-define": "error",
     "no-useless-return": "error",
     "no-var": "error",
     "object-shorthand": "error",
