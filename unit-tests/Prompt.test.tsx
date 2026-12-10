@@ -788,6 +788,20 @@ describe('Prompt', () => {
         });
       });
 
+      it('resolves YAML merge keys when reading the resource metadata', async () => {
+        const { getState } = renderOnPage([undefined]);
+        const yaml =
+          'x-meta: &meta\n  name: my-cm\n  namespace: my-ns\nkind: ConfigMap\nmetadata:\n  <<: *meta\n';
+        await upload(new File([yaml], 'cm.yaml'));
+
+        await waitFor(() => expect(attachments(getState)).toHaveLength(1));
+        expect(attachments(getState)[0]).toMatchObject({
+          kind: 'ConfigMap',
+          name: 'my-cm (cm.yaml)',
+          namespace: 'my-ns',
+        });
+      });
+
       it('names the attachment after the file when the YAML has no name or kind', async () => {
         const { getState } = renderOnPage([undefined]);
         await upload(new File(['replicas: 3\n'], 'values.yaml'));
