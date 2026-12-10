@@ -1,5 +1,5 @@
 import { List as ImmutableList, Map as ImmutableMap } from 'immutable';
-import { dump as dumpYAML, load as loadYAML } from 'js-yaml';
+import { CORE_SCHEMA, dump as dumpYAML, load as loadYAML, mergeTag } from 'js-yaml';
 import { cloneDeep, each, isEmpty, isMatch, omit, uniqueId } from 'lodash';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -78,6 +78,9 @@ const NON_K8S_KINDS = ['Alert', 'AlertingRule', 'Silence'];
 // Sanity check on the upload file size
 const MAX_FILE_SIZE_MB = 1;
 
+// Merge keys (<<) are off by default since js-yaml 5, but kubectl supports them
+const UPLOAD_YAML_SCHEMA = CORE_SCHEMA.withTags(mergeTag);
+
 const WORKLOAD_KINDS = [
   'CronJob',
   'DaemonSet',
@@ -146,7 +149,7 @@ const FileUploadSelectOption: React.FC<FileUploadSelectOptionProps> = ({ setErro
       reader.onload = (event) => {
         try {
           const yaml = event.target?.result as string;
-          const content = loadYAML(yaml) as K8sResourceKind | null;
+          const content = loadYAML(yaml, { schema: UPLOAD_YAML_SCHEMA }) as K8sResourceKind | null;
           if (typeof content !== 'object' || content === null) {
             setError(t('Uploaded file is not valid YAML'));
             return;
