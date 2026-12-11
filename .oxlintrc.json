@@ -35,7 +35,7 @@
     "curly": ["error", "all"],
     "default-case-last": "error",
     "eqeqeq": "error",
-    "eslint-js/camelcase": "error",
+    "eslint-js/camelcase": ["error", { "properties": "never" }],
     "eslint-js/dot-notation": "error",
     "func-style": ["error", "expression"],
     "guard-for-in": "error",
