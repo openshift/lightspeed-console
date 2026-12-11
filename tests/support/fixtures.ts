@@ -102,16 +102,16 @@ const CLUSTER_RESOURCES = [
   'configmap',
 ];
 
-function safeOc(args: string[]): string | null {
+const safeOc = (args: string[]): string | null => {
   try {
     return oc(args);
   } catch (e: unknown) {
     console.error(`oc ${args.slice(0, 3).join(' ')} failed: ${e}`);
     return null;
   }
-}
+};
 
-export function gatherClusterArtifacts(): void {
+export const gatherClusterArtifacts = (): void => {
   const clusterDir = path.join(ARTIFACTS_DIR, 'cluster');
   const podLogsDir = path.join(clusterDir, 'podlogs');
   fs.mkdirSync(podLogsDir, { recursive: true });
@@ -175,7 +175,7 @@ export function gatherClusterArtifacts(): void {
   }
 
   console.log(`Cluster artifacts gathered in ${clusterDir}`);
-}
+};
 
 export const interceptQuery = async (
   page: Page,
