@@ -191,7 +191,6 @@ const ChatHistoryEntry = React.memo(({ conversationID, entryIndex }: ChatHistory
       ? `${query}\n---\nThe attachments that were sent with the prompt are shown below.\n${JSON.stringify(attachments.valueSeq().map(toOLSAttachment), null, 2)}`
       : query;
 
-    /* oxlint-disable eslint-js/camelcase */
     const requestJSON = {
       conversation_id: conversationID,
       llm_response: response,
@@ -199,7 +198,6 @@ const ChatHistoryEntry = React.memo(({ conversationID, entryIndex }: ChatHistory
       user_feedback: feedbackText ?? '',
       user_question: userQuestion,
     };
-    /* oxlint-enable eslint-js/camelcase */
 
     consoleFetchJSON
       .post(USER_FEEDBACK_ENDPOINT, requestJSON, getRequestInitWithAuthHeader(), REQUEST_TIMEOUT)
