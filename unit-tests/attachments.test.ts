@@ -28,7 +28,6 @@ describe('isAttachmentChanged', () => {
   });
 });
 
-/* oxlint-disable eslint-js/camelcase */
 describe('toOLSAttachment', () => {
   it('maps YAML to api object with application/yaml', () => {
     expect(toOLSAttachment(makeAttachment())).toStrictEqual({
@@ -82,4 +81,3 @@ describe('toOLSAttachment', () => {
     expect(toOLSAttachment(attachment).content).toBe('kind: Deployment\nmetadata:\n  name: test');
   });
 });
-/* oxlint-enable eslint-js/camelcase */

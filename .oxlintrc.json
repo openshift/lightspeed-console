@@ -15,6 +15,12 @@
   ],
   "overrides": [
     {
+      "files": ["playwright.config.ts", "tests/**"],
+      "rules": {
+        "no-console": "off"
+      }
+    },
+    {
       "files": ["unit-tests/**"],
       "rules": {
         "i18next/no-literal-string": "off",
@@ -30,9 +36,9 @@
     "curly": ["error", "all"],
     "default-case-last": "error",
     "eqeqeq": "error",
-    "eslint-js/camelcase": "error",
+    "eslint-js/camelcase": ["error", { "properties": "never" }],
     "eslint-js/dot-notation": "error",
-    "eslint-js/require-atomic-updates": "error",
+    "func-style": ["error", "expression"],
     "guard-for-in": "error",
     "i18next/no-literal-string": [
       "error",
@@ -42,11 +48,17 @@
           "include": [
             "alt",
             "aria-.+",
+            "bodyContent",
             "closeBtnAriaLabel",
+            "content",
+            "dataLabel",
             "description",
+            "headerContent",
             "label",
             "placeholder",
+            "screenreaderText",
             "title",
+            "titleText",
             "toggleText",
             "tooltipContent"
           ]
@@ -95,7 +107,7 @@
     "react/jsx-no-useless-fragment": "error",
     "react/no-unescaped-entities": "error",
     "react/no-unknown-property": "error",
-    "react/no-unstable-nested-components": "error",
+    "react/no-unstable-nested-components": ["error", { "allowAsProps": true }],
     "react/react-in-jsx-scope": "error",
     "react/rules-of-hooks": "error",
     "react/self-closing-comp": ["error", { "html": false }],
