@@ -47,11 +47,17 @@
           "include": [
             "alt",
             "aria-.+",
+            "bodyContent",
             "closeBtnAriaLabel",
+            "content",
+            "dataLabel",
             "description",
+            "headerContent",
             "label",
             "placeholder",
+            "screenreaderText",
             "title",
+            "titleText",
             "toggleText",
             "tooltipContent"
           ]
