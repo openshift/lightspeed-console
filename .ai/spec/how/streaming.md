@@ -60,6 +60,8 @@ Each JSON object has the shape `{ event: string, data: object }`.
 
 ### Event dispatch
 
+> [PLANNED: OLS-4671] Handle `continuation_required` as a pending decision scoped to the active response, separate from tool-approval state. Submit through the existing approval endpoint with `continuation_id`; the SSE reader continues consuming the same request. Clear pending continuation UI under the lifecycle in [`what/chat.md`](../what/chat.md#step-limit-continuation-planned-ols-4671).
+
 ```
 event === 'start'
   |-- Dispatch: setConversationID(data.conversation_id)
