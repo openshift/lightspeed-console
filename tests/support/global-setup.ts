@@ -1,4 +1,3 @@
-/* oxlint-disable no-console */
 import { chromium, type FullConfig } from '@playwright/test';
 import { execFileSync, execSync } from 'child_process';
 import * as fs from 'fs';

@@ -15,6 +15,12 @@
   ],
   "overrides": [
     {
+      "files": ["playwright.config.ts", "tests/**"],
+      "rules": {
+        "no-console": "off"
+      }
+    },
+    {
       "files": ["unit-tests/**"],
       "rules": {
         "i18next/no-literal-string": "off"
