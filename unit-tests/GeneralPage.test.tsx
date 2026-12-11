@@ -285,7 +285,6 @@ describe('GeneralPage', () => {
     });
 
     it('lists the referenced documents that have valid URLs', () => {
-      /* oxlint-disable eslint-js/camelcase */
       renderPage([
         aiEntry('Answer', {
           references: [
@@ -295,7 +294,6 @@ describe('GeneralPage', () => {
           ],
         }),
       ]);
-      /* oxlint-enable eslint-js/camelcase */
       expect(within(aiMessage()).getByRole('link', { name: /Pods/ })).toHaveAttribute(
         'href',
         'https://docs.example/pods',
