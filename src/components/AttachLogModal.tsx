@@ -311,11 +311,13 @@ const AttachLogModal: React.FC<AttachLogModalProps> = ({ isOpen, onClose, resour
 
   // When the resource changes, reset the default pod (and container) options
   React.useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
     changePod(kind === 'Pod' ? resource : undefined);
   }, [kind, resource]);
 
   // When the pods are loaded, use the first pod as the default pod value
   React.useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
     changePod(podsLoaded && pods ? pods[0] : undefined);
   }, [pods, podsLoaded]);
 
