@@ -62,7 +62,6 @@ describe('ToolApproval', () => {
 
       expect(mockPost).toHaveBeenCalledWith(
         '/api/proxy/plugin/lightspeed-console-plugin/ols/v1/tool-approvals/decision',
-        // oxlint-disable-next-line eslint-js/camelcase
         { approval_id: 'approval-1', approved },
         expect.any(Object),
         5 * 60 * 1000,

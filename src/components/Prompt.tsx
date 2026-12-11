@@ -611,9 +611,7 @@ const Prompt: React.FC<PromptProps> = ({ isCompact, scrollIntoView }) => {
 
     const requestJSON = {
       attachments: attachments.valueSeq().map(toOLSAttachment),
-      // oxlint-disable-next-line eslint-js/camelcase
       conversation_id: conversationID,
-      // oxlint-disable-next-line eslint-js/camelcase
       media_type: 'application/json',
       mode: isTroubleshooting ? 'troubleshooting' : 'ask',
       query: pageContext ? `Context: ${pageContext}\n\n${query}` : query,

@@ -205,16 +205,12 @@ describe('Prompt', () => {
       expect(requestBody()).toEqual({
         attachments: [
           {
-            // oxlint-disable-next-line eslint-js/camelcase
             attachment_type: 'api object',
             content: 'kind: Pod\nedited: true',
-            // oxlint-disable-next-line eslint-js/camelcase
             content_type: 'application/yaml',
           },
         ],
-        // oxlint-disable-next-line eslint-js/camelcase
         conversation_id: 'conversation-1',
-        // oxlint-disable-next-line eslint-js/camelcase
         media_type: 'application/json',
         mode: 'ask',
         query: 'Why is my pod failing?',
@@ -262,7 +258,6 @@ describe('Prompt', () => {
 
     it('stores the conversation ID', async () => {
       const { getState } = renderAndSubmit();
-      // oxlint-disable-next-line eslint-js/camelcase
       await stream.send('start', { conversation_id: 'conversation-1' });
       expect(getState().get('conversationID')).toBe('conversation-1');
     });
@@ -278,9 +273,7 @@ describe('Prompt', () => {
     it('finishes the response, with its references and whether it was truncated', async () => {
       const { lastEntry } = renderAndSubmit();
       await stream.send('token', { token: 'Done' });
-      // oxlint-disable-next-line eslint-js/camelcase
       const references = [{ doc_title: 'Pods', doc_url: 'https://docs.example/pods' }];
-      // oxlint-disable-next-line eslint-js/camelcase
       await stream.send('end', { referenced_documents: references, truncated: true });
 
       expect(lastEntry()).toMatchObject({
@@ -303,7 +296,6 @@ describe('Prompt', () => {
     it('stores tool calls and their results', async () => {
       const { lastEntry } = renderAndSubmit();
       await stream.send('tool_call', { args: { name: 'my-pod' }, id: 'tool-1', name: 'get_pod' });
-      /* oxlint-disable eslint-js/camelcase */
       await stream.send('tool_result', {
         content: 'pod output',
         id: 'tool-1',
@@ -312,7 +304,6 @@ describe('Prompt', () => {
         structured_content: { pods: 1 },
         tool_meta: { olsUi: { id: 'pod-ui' }, ui: { resourceUri: 'ui://pods' } },
       });
-      /* oxlint-enable eslint-js/camelcase */
 
       expect(lastEntry().tools).toEqual({
         'tool-1': {
@@ -333,7 +324,6 @@ describe('Prompt', () => {
       const { lastEntry } = renderAndSubmit();
       await stream.send('tool_call', { args: { name: 'pod-1' }, id: 'tool-1', name: 'delete_pod' });
       await stream.send('tool_call', { args: { name: 'pod-2' }, id: 'tool-2', name: 'delete_pod' });
-      /* oxlint-disable eslint-js/camelcase */
       await stream.send('approval_required', {
         approval_id: 'approval-1',
         tool_args: { name: 'pod-2' },
@@ -345,7 +335,6 @@ describe('Prompt', () => {
         tool_args: { name: 'unknown' },
         tool_name: 'delete_pod',
       });
-      /* oxlint-enable eslint-js/camelcase */
 
       expect(lastEntry().tools['tool-1'].isUserApproval).toBeUndefined();
       expect(lastEntry().tools['tool-2']).toEqual({
@@ -363,14 +352,12 @@ describe('Prompt', () => {
       await stream.send('history_compression_start', {});
       expect(lastEntry().historyCompression).toEqual({ status: 'compressing' });
 
-      // oxlint-disable-next-line eslint-js/camelcase
       await stream.send('history_compression_end', { duration_ms: 1500 });
       expect(lastEntry().historyCompression).toEqual({ durationMs: 1500, status: 'done' });
     });
 
     it('ignores an invalid history compression duration', async () => {
       const { lastEntry } = renderAndSubmit();
-      // oxlint-disable-next-line eslint-js/camelcase
       await stream.send('history_compression_end', { duration_ms: 'soon' });
       expect(lastEntry().historyCompression).toEqual({ durationMs: undefined, status: 'done' });
     });

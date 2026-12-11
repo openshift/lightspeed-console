@@ -82,7 +82,6 @@ const MCPApp: React.FC<MCPAppProps> = ({ entryIndex, toolID }) => {
 
   const handleToolCall = React.useCallback(
     async (requestedToolName: string, args: Record<string, unknown>): Promise<ToolCallResult> => {
-      /* oxlint-disable eslint-js/camelcase */
       const response = await consoleFetchJSON.post(
         TOOLS_ENDPOINT,
         {
@@ -92,7 +91,6 @@ const MCPApp: React.FC<MCPAppProps> = ({ entryIndex, toolID }) => {
         },
         getRequestInitWithAuthHeader(),
       );
-      /* oxlint-enable eslint-js/camelcase */
 
       return {
         content: response.content || [{ type: 'text', text: JSON.stringify(response) }],
@@ -226,7 +224,6 @@ const MCPApp: React.FC<MCPAppProps> = ({ entryIndex, toolID }) => {
         setIsLoading(true);
         setError(null);
 
-        /* oxlint-disable eslint-js/camelcase */
         const resourceResponse = await consoleFetchJSON.post(
           RESOURCES_ENDPOINT,
           {
@@ -235,7 +232,6 @@ const MCPApp: React.FC<MCPAppProps> = ({ entryIndex, toolID }) => {
           },
           getRequestInitWithAuthHeader(),
         );
-        /* oxlint-enable eslint-js/camelcase */
 
         if (cancelled) {
           return;
