@@ -38,6 +38,7 @@
     "eslint-js/camelcase": "error",
     "eslint-js/dot-notation": "error",
     "eslint-js/require-atomic-updates": "error",
+    "func-style": ["error", "expression"],
     "guard-for-in": "error",
     "i18next/no-literal-string": [
       "error",
