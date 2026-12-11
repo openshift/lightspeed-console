@@ -193,12 +193,12 @@ PRs.
    gh pr create --repo openshift/lightspeed-console --head <your-github-user>:<branch> --base main
    ```
 3. **PR title** must start with the Jira reference: `OLS-XXXX: description`
-4. **Squash commits** before pushing -- one logical commit per PR unless the PR explicitly tracks multiple independent changes
+4. **Squash into logical commits** before pushing
 
 ### Branch Completion
 When finishing a development branch:
 1. Remove any process artifacts (design docs, plans in `docs/superpowers/`)
-2. Squash commits with the Jira-prefixed message
+2. Squash into logical commits with Jira-prefixed messages
 3. Push to the contributor's fork remote (not `origin`)
 4. Create the PR against `origin/main` using `--head <user>:<branch>`
 
