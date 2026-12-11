@@ -178,14 +178,14 @@ This repo uses a **fork-based workflow**. Never merge or commit directly
 to `main`, `release-4.19`, or `pattern-fly-5` — all changes go through
 PRs.
 
-1. **Push to your fork**, not to `origin` (openshift/lightspeed-console)
-2. **Create the PR** against `origin/main` using your fork's branch:
+1. **Squash into logical commits** before pushing
+2. **Push to your fork**, not to `origin` (openshift/lightspeed-console)
+3. **Create the PR** against `origin/main` using your fork's branch:
    ```bash
    git push <your-fork-remote> <branch>
    gh pr create --repo openshift/lightspeed-console --head <your-github-user>:<branch> --base main
    ```
-3. **PR title** must start with the Jira reference: `OLS-XXXX: description`
-4. **Squash into logical commits** before pushing
+4. **PR title** must start with the Jira reference: `OLS-XXXX: description`
 
 ### Branch Completion
 When finishing a development branch:
