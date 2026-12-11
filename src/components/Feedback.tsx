@@ -104,7 +104,6 @@ const Feedback: React.FC<Props> = ({ conversationID, entryIndex }) => {
       ? `${query}\n---\nThe attachments that were sent with the prompt are shown below.\n${JSON.stringify(attachments.valueSeq().map(toOLSAttachment), null, 2)}`
       : query;
 
-    /* oxlint-disable eslint-js/camelcase */
     const requestJSON = {
       conversation_id: conversationID,
       llm_response: response,
@@ -112,7 +111,6 @@ const Feedback: React.FC<Props> = ({ conversationID, entryIndex }) => {
       user_feedback: text,
       user_question: userQuestion,
     };
-    /* oxlint-enable eslint-js/camelcase */
 
     consoleFetchJSON
       .post(USER_FEEDBACK_ENDPOINT, requestJSON, getRequestInitWithAuthHeader(), REQUEST_TIMEOUT)
