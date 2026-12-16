@@ -13,7 +13,7 @@ COPY locales ./locales
 COPY src ./src
 RUN npm run build
 
-FROM registry.access.redhat.com/ubi9-minimal@sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411
+FROM registry.access.redhat.com/ubi9-minimal@sha256:1d62b1883cb801db5602de69e125bc565651709dd454556f13a722b731445820
 USER 0
 
 RUN microdnf install -y nginx && microdnf clean all
