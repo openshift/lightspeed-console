@@ -79,16 +79,20 @@
       "matchPackageNames": ["@patternfly/*"]
     },
     {
+      "groupName": "playwright",
+      "matchPackageNames": ["@playwright/*", "mcr.microsoft.com/playwright"]
+    },
+    {
       "groupName": "release submodules",
       "matchManagers": ["git-submodules"]
     },
     {
-      "groupName": "test",
-      "matchPackageNames": ["@playwright/*", "mcr.microsoft.com/playwright"]
-    },
-    {
       "groupName": "types",
       "matchPackageNames": ["@types/*"]
+    },
+    {
+      "groupName": "unit-test",
+      "matchPackageNames": ["@testing-library/*", "@vitest/*", "jsdom", "vitest"]
     }
   ]
 }
