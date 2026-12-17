@@ -64,6 +64,18 @@
       "enabled": false
     },
     {
+      "groupName": "build",
+      "matchPackageNames": [
+        "copy-webpack-plugin",
+        "css-loader",
+        "style-loader",
+        "ts-loader",
+        "ts-node",
+        "webpack",
+        "webpack-*"
+      ]
+    },
+    {
       "groupName": "lint",
       "matchPackageNames": [
         "eslint-plugin-i18next",
@@ -79,8 +91,20 @@
       "matchPackageNames": ["@patternfly/*"]
     },
     {
-      "groupName": "test",
+      "groupName": "playwright",
       "matchPackageNames": ["@playwright/*", "mcr.microsoft.com/playwright"]
+    },
+    {
+      "groupName": "release submodules",
+      "matchManagers": ["git-submodules"]
+    },
+    {
+      "groupName": "types",
+      "matchPackageNames": ["@types/*"]
+    },
+    {
+      "groupName": "unit-test",
+      "matchPackageNames": ["@testing-library/*", "@vitest/*", "jsdom", "vitest"]
     }
   ]
 }
