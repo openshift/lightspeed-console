@@ -79,6 +79,10 @@
       "matchPackageNames": ["@patternfly/*"]
     },
     {
+      "groupName": "release submodules",
+      "matchManagers": ["git-submodules"]
+    },
+    {
       "groupName": "test",
       "matchPackageNames": ["@playwright/*", "mcr.microsoft.com/playwright"]
     }
