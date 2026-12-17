@@ -85,6 +85,10 @@
     {
       "groupName": "test",
       "matchPackageNames": ["@playwright/*", "mcr.microsoft.com/playwright"]
+    },
+    {
+      "groupName": "types",
+      "matchPackageNames": ["@types/*"]
     }
   ]
 }
