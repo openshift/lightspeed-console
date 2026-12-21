@@ -16,7 +16,7 @@ export const useActiveNamespace = vi.fn().mockReturnValue(['default', vi.fn()]);
 // Returns [data, loaded, error]
 export const useK8sWatchResource = vi.fn().mockReturnValue([undefined, false, undefined]);
 
-export const useModal = vi.fn().mockReturnValue(vi.fn());
+export const useOverlay = vi.fn().mockReturnValue(vi.fn());
 
 export const useResolvedExtensions = vi.fn().mockReturnValue([[], true]);
 

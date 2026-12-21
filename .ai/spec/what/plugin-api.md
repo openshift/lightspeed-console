@@ -12,17 +12,17 @@ exposes hooks and extension points for other plugins to interact with OLS.
    | Extension type | Purpose |
    |---|---|
    | `console.flag` | Sets the `LIGHTSPEED_PLUGIN` feature flag to `true`, allowing other plugins to detect OLS availability |
-   | `console.context-provider` | Mounts a context provider that invokes the `usePopover` hook, which launches the chat modal on first render |
+   | `console.context-provider` | Mounts a context provider that invokes the `usePopover` hook, which launches the chat overlay on first render |
    | `console.dashboards/custom/overview/detail/item` | Displays the plugin version on the cluster overview dashboard |
    | `console.redux-reducer` | Registers the OLS Redux reducer under the `ols` scope |
    | `console.action/provider` | Exposes the `useOpenOLS` hook under the `ols-open-handler` context ID |
 
 2. The context provider uses a no-op React component that returns `null`.
    Its sole purpose is to run the `usePopover` side-effect hook, which
-   calls `useModal` to launch the Popover component exactly once.
+   calls `useOverlay` to launch the Popover component exactly once.
 
-3. The popover is launched using a stable modal ID to prevent duplicate
-   instances.
+3. `useOverlay` adds a new instance on every call, so `usePopover` uses a
+   boolean guard to prevent duplicate instances.
 
 ### useOpenOLS Public API
 
@@ -97,7 +97,7 @@ exposes hooks and extension points for other plugins to interact with OLS.
 2. The `ols.tool-ui` extension type is resolved asynchronously. Components
    may not be available immediately on first render.
 
-3. The popover modal is launched once per page load. The `usePopover` hook
+3. The popover overlay is launched once per page load. The `usePopover` hook
    uses a boolean guard to prevent re-launching.
 
 4. The plugin version displayed on the dashboard is a static string from

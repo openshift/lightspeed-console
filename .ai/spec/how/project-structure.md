@@ -28,7 +28,7 @@ and communicates with the OLS backend service via the console's plugin proxy.
 | `src/hooks/useBoolean.ts` | Generic boolean state hook. Returns `[value, toggle, setTrue, setFalse, set]`. Used extensively for modal/toggle state. |
 | `src/hooks/useAuth.ts` | Authorization check hook. POSTs to `/authorized` on mount. Returns `[AuthStatus]` enum (AuthorizedLoading, Authorized, NotAuthenticated, NotAuthorized, AuthorizedError). Also exports `getRequestInitWithAuthHeader()` for adding bearer token to requests. |
 | `src/hooks/useOpenOLS.ts` | Public API hook exposed as a console extension. Returns a callback `(prompt?, attachments?, submitImmediately?, hidePrompt?, mode?) => void` that dispatches Redux actions to open OLS with optional context and request mode. |
-| `src/hooks/usePopover.ts` | Side-effect hook that launches the Popover component as a console modal exactly once. Uses `useModal()` from the console SDK with a stable modal ID. |
+| `src/hooks/usePopover.ts` | Side-effect hook that launches the Popover component as a console overlay exactly once. Uses `useOverlay()` from the console SDK. |
 | `src/hooks/useLocationContext.ts` | URL parser that extracts the Kubernetes resource (kind, name, namespace) from the current page path. Handles standard K8s URLs, ACM ManagedCluster, ACM search, ACM Applications, ACM Policies, and Alert pages. Returns `[kind, name, namespace]`. |
 | `src/hooks/useFirstTimeUser.ts` | Tracks first-time user state via `lightspeed.hasClosedChat` user setting. Returns `[isFirstTimeUser, markAsExperienced, isLoaded]`. |
 | `src/hooks/useIsDarkTheme.ts` | Theme detection via `console.theme` user setting. Falls back to `prefers-color-scheme` media query for system default. Returns `[isDarkTheme]`. |
@@ -69,7 +69,7 @@ and communicates with the OLS backend service via the console's plugin proxy.
 |---|---|
 | `src/components/general-page.css` | Styles for the GeneralPage chat interface |
 | `src/components/mcp-app.css` | Styles for MCP App card and iframe container |
-| `src/components/popover.css` | Styles for the Popover modal and floating button |
+| `src/components/popover.css` | Styles for the Popover and floating button |
 
 ### `src/assets/` -- Static assets
 
@@ -171,7 +171,7 @@ RPM path (`"."`). This enables hermetic builds with pre-fetched dependencies.
 
 3. **Redux reducer**: Registered under `ols` scope. First invocation with `undefined` state creates initial state.
 
-4. **Context provider mounts**: `NullContextProvider` renders `null`. `usePopover` hook fires, calling `useModal()` to launch `Popover` component as a console modal.
+4. **Context provider mounts**: `NullContextProvider` renders `null`. `usePopover` hook fires, calling `useOverlay()` to launch `Popover` component as a console overlay.
 
 5. **Popover initializes**: Fetches feedback status. Checks first-time user state. If first-time and not hidden, auto-opens after a short delay.
 
@@ -195,7 +195,7 @@ All Redux state is stored as `ImmutableMap` and `ImmutableList` from the `immuta
 
 The plugin uses `@openshift-console/dynamic-plugin-sdk` for:
 
-- `useModal()`: Launching the popover as a console modal
+- `useOverlay()`: Launching the popover as a console overlay
 - `useK8sWatchResource()`: Watching the currently-viewed K8s resource
 - `useK8sModels()`: Resolving resource keys to K8s model definitions
 - `useUserSettings()`: Reading/writing user preferences
@@ -232,7 +232,7 @@ In development, `start-console.sh` configures an additional proxy from the conso
 - Feature flag `LIGHTSPEED_PLUGIN`
 - User settings (read/write): `lightspeed.hasClosedChat`, `console.hideLightspeedButton`
 - User settings (read only): `console.theme`
-- Modal system via `useModal()`
+- Overlay system via `useOverlay()`
 - K8s resource watching via `useK8sWatchResource()`
 - Navigation via React Router (code import redirect)
 

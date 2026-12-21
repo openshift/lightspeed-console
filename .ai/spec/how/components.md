@@ -1,7 +1,7 @@
 # Components -- Architecture
 
 The plugin's UI is built from a component tree rooted in the `Popover`
-component, which is launched as a console modal. All components use
+component, which is launched as a console overlay. All components use
 PatternFly 6 and the PatternFly AI Chatbot library.
 
 ## Module Map
