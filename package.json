@@ -57,7 +57,7 @@
   },
   "devDependencies": {
     "@patternfly/react-table": "5.4.16",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "12.1.5",
