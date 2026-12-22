@@ -150,6 +150,13 @@ and first-time user experience.
     with a contextual prompt that the user should not see. The flag resets
     to `false` after submission.
 
+### Step-limit continuation [PLANNED: OLS-4671]
+
+30. On `continuation_required`, the plugin must show **Continue** and **Stop** for the active chat stream. `continuation_id` identifies this wait; `turns_used` is the LangGraph step count and `turn_limit` is the current pause threshold. The plugin must not infer a pause from the step count or reuse a pending tool-approval ID.
+31. Submit the decision through the existing authenticated console proxy to `POST /v1/tool-approvals/decision` with `continuation_id` and `approved: true` for Continue or `approved: false` for Stop. Do not include `approval_id`. Both actions keep the existing stream and response open: Continue resumes execution; Stop requests a final answer from the progress so far. The continuation Stop action is distinct from the stream-cancel button in rule 12, which aborts the request.
+32. Prevent duplicate submissions while a decision POST is in flight. Clear the prompt after a successful decision, on HTTP 404/409 for a stale or resolved decision, when output resumes (including server-side expiry taking the Stop path), or when the stream ends, errors, or is cancelled. Do not start a new query or restore a prompt on reconnect. A later `continuation_required` on the same stream opens a new prompt for its own ID; a late POST response for an earlier ID must not clear it. The service owns the wait timeout; the plugin must not hard-code it.
+33. Cutover verification must cover both decision payloads and same-stream rendering, a second Continue/Stop prompt in one stream, expiry without a client decision, stale decisions, and terminal stream cleanup. Existing tool-approval and stream-cancel behavior must still pass.
+
 ## Constraints
 
 1. The plugin does not persist chat history across page refreshes. All chat
