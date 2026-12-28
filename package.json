@@ -64,7 +64,7 @@
     "@types/react-redux": "7.1.35",
     "eslint-plugin-i18next": "6.1.5",
     "i18next-parser": "9.4.0",
-    "jsdom": "31.0.1",
+    "jsdom": "31.3.0",
     "oxlint": "1.97.0",
     "oxlint-plugin-eslint": "1.97.0",
     "pluralize": "8.0.0",
